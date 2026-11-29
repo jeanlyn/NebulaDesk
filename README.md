@@ -10,6 +10,13 @@
 </p>
 
 <p align="center">
+  <a href="https://nebuladesk.jeanlyn.com/"><strong>Website (EN)</strong></a> ·
+  <a href="https://nebuladesk.jeanlyn.com/zh/"><strong>官方网站 (中文)</strong></a> ·
+  <a href="https://github.com/jeanlyn/NebulaDesk/releases"><strong>Downloads</strong></a>
+</p>
+
+<p align="center">
+  <a href="https://nebuladesk.jeanlyn.com/"><img src="https://img.shields.io/badge/website-nebuladesk.jeanlyn.com-6366f1?style=flat-square" alt="Website" /></a>
   <a href="https://github.com/jeanlyn/NebulaDesk/releases"><img src="https://img.shields.io/github/v/release/jeanlyn/NebulaDesk?style=flat-square&color=6366f1" alt="Release" /></a>
   <a href="https://github.com/jeanlyn/NebulaDesk/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/jeanlyn/NebulaDesk/ci.yml?style=flat-square&label=CI" alt="CI" /></a>
   <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-06b6d4?style=flat-square" alt="Platforms" />
@@ -53,7 +60,7 @@
 
 ## Download
 
-Pre-built binaries and installers for **macOS (Apple Silicon & Intel)**, **Windows (x64)**, and **Linux (x64 & ARM64)** are available on the [GitHub Releases](https://github.com/jeanlyn/NebulaDesk/releases) page.
+Download pre-built binaries and installers for **macOS (Apple Silicon & Intel)**, **Windows (x64)**, and **Linux (x64 & ARM64)** from the [Official Website](https://nebuladesk.jeanlyn.com/) ([中文官网](https://nebuladesk.jeanlyn.com/zh/)) or directly from [GitHub Releases](https://github.com/jeanlyn/NebulaDesk/releases).
 
 ### macOS Installation Note (Gatekeeper Warning)
 
