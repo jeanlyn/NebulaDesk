@@ -63,12 +63,21 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
           cache: true
+
+      - name: Install NSIS for Windows Per-User Installer
+        if: startsWith(matrix.platform, 'windows/') && runner.os == 'Linux'
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y nsis
 
       - name: Resolve Release Version
         id: ver
@@ -86,23 +95,85 @@ jobs:
             go run ./scripts/genicon -out resources/icon.png
           fi
 
-      - name: Sync Version into mygo.json
+      - name: Sync Version & Signed Update Config into mygo.json
         shell: bash
+        env:
+          RELEASE_VERSION: ${{ steps.ver.outputs.version }}
+          GITHUB_REPO: ${{ github.repository }}
+          MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
         run: |
-          python3 -c '
+          python3 - <<'PY'
+          import base64
           import json
+          import os
+          import re
+          import subprocess
+
+          ver = os.environ["RELEASE_VERSION"]
+          repo = os.environ["GITHUB_REPO"]
+          priv = os.environ.get("MYGO_UPDATER_PRIVATE_KEY", "").strip()
+
           with open("mygo.json", "r", encoding="utf-8") as f:
               cfg = json.load(f)
-          cfg["version"] = "${{ steps.ver.outputs.version }}"
+
+          cfg["version"] = ver
+
+          if priv:
+              raw = base64.b64decode(priv)
+              if len(raw) != 64:
+                  raise SystemExit(f"Invalid MYGO_UPDATER_PRIVATE_KEY length: {len(raw)} bytes (expected 64)")
+              derived_pub = base64.b64encode(raw[32:]).decode("ascii")
+              updates = cfg.setdefault("updates", {})
+              if not updates.get("publicKey"):
+                  updates["publicKey"] = derived_pub
+              if not updates.get("github") and not updates.get("url"):
+                  updates["github"] = repo
+
+              # Ensure mygo build always finds a matching changelog section for this version.
+              has_section = False
+              if os.path.exists("CHANGELOG.md"):
+                  with open("CHANGELOG.md", "r", encoding="utf-8") as cf:
+                      cl_text = cf.read()
+                  pat = rf"^##\s+\[?v?{re.escape(ver)}\]?(?:\s|$)"
+                  has_section = re.search(pat, cl_text, re.MULTILINE) is not None
+
+              if not has_section:
+                  os.makedirs("build", exist_ok=True)
+                  try:
+                      prev_tag = subprocess.check_output(
+                          ["git", "describe", "--tags", "--abbrev=0", "HEAD^"],
+                          stderr=subprocess.DEVNULL,
+                          text=True,
+                      ).strip()
+                      log_range = f"{prev_tag}..HEAD"
+                  except Exception:
+                      log_range = "-n 15"
+                  try:
+                      commits = subprocess.check_output(
+                          ["git", "log", "--no-merges", "--pretty=format:- %s"] + log_range.split(),
+                          stderr=subprocess.DEVNULL,
+                          text=True,
+                      ).strip()
+                  except Exception:
+                      commits = ""
+                  if not commits:
+                      commits = f"- NebulaDesk v{ver} release."
+                  notes_path = "build/release-notes.md"
+                  with open(notes_path, "w", encoding="utf-8") as nf:
+                      nf.write(f"## {ver}\n\n{commits}\n")
+                  updates["changelog"] = notes_path
+
           with open("mygo.json", "w", encoding="utf-8") as f:
               json.dump(cfg, f, indent=2)
               f.write("\n")
-          '
+          PY
 
       - name: Build Native Package with MyGo
         shell: bash
         env:
           GOFLAGS: ${{ matrix.goflags }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
         run: |
           set -euo pipefail
           mkdir -p release-assets
@@ -115,12 +186,13 @@ jobs:
           VER_TAG="${{ steps.ver.outputs.tag }}"
 
           # Helper to guarantee unique platform/arch names when merging across matrix jobs
+          # while preserving signed update manifests, delta patches, and archives verbatim.
           copy_with_arch() {
             local src="$1"
             local base
             base="$(basename "$src")"
             local dest="$base"
-            if [[ "$base" != *arm64* && "$base" != *amd64* && "$base" != *x86_64* && "$base" != *x64* && "$base" != *universal* ]]; then
+            if [[ "$base" != update-*.json && "$base" != *.delta && "$base" != *arm64* && "$base" != *amd64* && "$base" != *x86_64* && "$base" != *x64* && "$base" != *universal* ]]; then
               case "$base" in
                 *.tar.gz) dest="${base%.tar.gz}-${ARCH_TAG}.tar.gz" ;;
                 *.dmg)    dest="${base%.dmg}-${ARCH_TAG}.dmg" ;;
@@ -134,12 +206,13 @@ jobs:
             cp "$src" "release-assets/${dest}"
           }
 
-          # Collect packaged distributables (POSIX find — compatible with macOS Bash 3.2)
+          # Collect packaged distributables & signed updater artifacts (POSIX find — compatible with macOS Bash 3.2)
           while IFS= read -r -d '' f; do
             copy_with_arch "$f"
           done < <(find build -maxdepth 4 -type f \( \
             -name '*.dmg' -o -name '*.zip' -o -name '*.exe' -o \
-            -name '*.deb' -o -name '*.rpm' -o -name '*.tar.gz' -o -name '*.AppImage' \
+            -name '*.deb' -o -name '*.rpm' -o -name '*.tar.gz' -o -name '*.AppImage' -o \
+            -name 'update-*.json' -o -name '*.delta' \
           \) ! -path '*.app/*' -print0)
 
           # On macOS, if no .dmg was produced, zip the .app bundle directly
@@ -154,10 +227,10 @@ jobs:
           if [ -z "$(ls -A release-assets)" ]; then
             IFS='/' read -r goos goarch <<< "${{ matrix.platform }}"
             ext=""
-            ldflags="-s -w"
+            ldflags="-s -w -X nebula_client/internal/updater.FallbackVersion=${{ steps.ver.outputs.version }}"
             if [ "$goos" = "windows" ]; then
               ext=".exe"
-              ldflags="-H=windowsgui -s -w"
+              ldflags="-H=windowsgui ${ldflags}"
             fi
             GOOS="$goos" GOARCH="$goarch" go build -ldflags="$ldflags" -o "release-assets/NebulaDesk-${VER_TAG}-${ARCH_TAG}${ext}" .
           fi

@@ -22,6 +22,7 @@ import (
 	"nebula_client/internal/model"
 	"nebula_client/internal/nebula"
 	"nebula_client/internal/ngql"
+	"nebula_client/internal/updater"
 )
 
 const demoStarterQuery = "MATCH p=(v)-[e:follow|serve|coaches]->(n)\nRETURN p\nLIMIT 26;"
@@ -155,6 +156,19 @@ type App struct {
 	CellPreviewPretty bool
 	CellPreviewEditor *editor.State
 
+	// Software Update state (Plan B: status bar pill + native modal)
+	Updater             *updater.Service
+	UpdateModalOpen     bool
+	UpdateStatus        UpdateStatus
+	UpdateAvailable     *updater.ReleaseInfo
+	UpdateError         string
+	UpdateDownloaded    int64
+	UpdateTotal         int64
+	UpdateMenuItem      *mygo.MenuItem
+	updateLoopCancel    context.CancelFunc
+	updateCheckCancel   context.CancelFunc
+	updateInstallCancel context.CancelFunc
+
 	// Status bar & notifications
 	StatusMsg   string
 	StatusIsErr bool
@@ -182,6 +196,7 @@ func NewApp(store *model.ConfigStore) *App {
 		ShowInspector:      true,
 		ExpandLimit:        50,
 		AIAgent:            ai.NewAgent(),
+		Updater:            updater.NewDefaultService(),
 		AIIncludeEditor:    true,
 		CellPreviewPretty:  true,
 		TagsSectionOpen:    true,
@@ -980,6 +995,7 @@ func (a *App) ToggleLanguage() {
 		a.Config.Language = string(i18n.ZH)
 	}
 	_ = a.Store.Save(a.Config)
+	a.syncUpdateMenuItem()
 }
 
 // CycleTheme cycles between Dark, Light, and System themes.

@@ -253,6 +253,42 @@ type Strings struct {
 	AIFetchingBtn      string
 	AIModelsCountFmt   string
 	AISelectModelLbl   string
+
+	// Software Update
+	UpdateMenuItem       string
+	UpdateModalTitle     string
+	UpdateModalSubtitle  string
+	UpdateVersionTip     string
+	UpdateAvailBadgeFmt  string
+	UpdateAvailTipFmt    string
+	UpdateRestartBadge   string
+	UpdateRestartTip     string
+	UpdateCheckingBadge  string
+	UpdateCheckingDesc   string
+	UpdateUpToDateTitle  string
+	UpdateUpToDateDesc   string
+	UpdateNewVersionFmt  string
+	UpdateBetaBadge      string
+	UpdateReleaseNotes   string
+	UpdateNoNotes        string
+	UpdateDownloadingFmt string
+	UpdateVerifyHint     string
+	UpdateReadyTitle     string
+	UpdateReadyDescFmt   string
+	UpdateErrorTitle     string
+	UpdateManualHint     string
+	UpdateAutoCheckLbl   string
+	UpdateBetaChannelLbl string
+	UpdateLastCheckFmt   string
+	UpdateCheckNowBtn    string
+	UpdateInstallBtn     string
+	UpdateDownloadExtBtn string
+	UpdateRestartNowBtn  string
+	UpdateLaterBtn       string
+	UpdateSkipBtn        string
+	UpdateCancelDlBtn    string
+	UpdateViewGitHubBtn  string
+	UpdateSkippedToast   string
 }
 
 // Get returns the localized string table for the given language code ("zh" or "en").
@@ -497,6 +533,41 @@ var enStrings = Strings{
 	AIFetchingBtn:     "Fetching…",
 	AIModelsCountFmt:  "%d models loaded",
 	AISelectModelLbl:  "Select from fetched models",
+
+	UpdateMenuItem:       "Check for Updates…",
+	UpdateModalTitle:     "Software Update",
+	UpdateModalSubtitle:  "Keep NebulaDesk up to date with signed, incremental releases.",
+	UpdateVersionTip:     "Check for Updates",
+	UpdateAvailBadgeFmt:  "↑ v%s",
+	UpdateAvailTipFmt:    "NebulaDesk v%s is available — click to view release notes & update",
+	UpdateRestartBadge:   "↻ Restart to v%s",
+	UpdateRestartTip:     "Update verified & ready — click to restart NebulaDesk",
+	UpdateCheckingBadge:  "Checking…",
+	UpdateCheckingDesc:   "Checking GitHub Releases for a newer version of NebulaDesk…",
+	UpdateUpToDateTitle:  "You're up to date",
+	UpdateUpToDateDesc:   "NebulaDesk v%s is the latest version available.",
+	UpdateNewVersionFmt:  "NebulaDesk v%s is available",
+	UpdateBetaBadge:      "Beta",
+	UpdateReleaseNotes:   "RELEASE NOTES",
+	UpdateNoNotes:        "No release notes were published for this version.",
+	UpdateDownloadingFmt: "Downloading update… %s / %s (%d%%)",
+	UpdateVerifyHint:     "Verified with Ed25519 signature & SHA-256 before replacing app files.",
+	UpdateReadyTitle:     "Update ready to install",
+	UpdateReadyDescFmt:   "NebulaDesk v%s has been downloaded and verified. Restart now to switch to the new version, or it will apply automatically next time you launch.",
+	UpdateErrorTitle:     "Update check failed",
+	UpdateManualHint:     "In-app replacement is unavailable for development builds or system package-manager installs (.deb / .rpm). Download the new release directly from GitHub.",
+	UpdateAutoCheckLbl:   "Automatically check for updates",
+	UpdateBetaChannelLbl: "Include pre-release (Beta) versions",
+	UpdateLastCheckFmt:   "Last checked: %s",
+	UpdateCheckNowBtn:    "Check Now",
+	UpdateInstallBtn:     "Download & Install",
+	UpdateDownloadExtBtn: "Download on GitHub ↗",
+	UpdateRestartNowBtn:  "Restart Now",
+	UpdateLaterBtn:       "Later",
+	UpdateSkipBtn:        "Skip Version",
+	UpdateCancelDlBtn:    "Cancel",
+	UpdateViewGitHubBtn:  "Release Page ↗",
+	UpdateSkippedToast:   "Skipped v%s",
 }
 
 var zhStrings = Strings{
@@ -733,4 +804,39 @@ var zhStrings = Strings{
 	AIFetchingBtn:     "获取中…",
 	AIModelsCountFmt:  "已获取 %d 个模型",
 	AISelectModelLbl:  "从已获取的模型中选择",
+
+	UpdateMenuItem:       "检查更新…",
+	UpdateModalTitle:     "软件更新",
+	UpdateModalSubtitle:  "通过签名校验与增量补丁安全保持 NebulaDesk 为最新版本。",
+	UpdateVersionTip:     "检查软件更新",
+	UpdateAvailBadgeFmt:  "↑ v%s",
+	UpdateAvailTipFmt:    "发现新版本 v%s — 点击查看更新日志并升级",
+	UpdateRestartBadge:   "↻ 重启升级 v%s",
+	UpdateRestartTip:     "新版本已下载校验完成 — 点击立即重启应用",
+	UpdateCheckingBadge:  "检查更新…",
+	UpdateCheckingDesc:   "正在从 GitHub Releases 检查 NebulaDesk 新版本…",
+	UpdateUpToDateTitle:  "已是最新版本",
+	UpdateUpToDateDesc:   "当前 NebulaDesk v%s 已是最新可用版本。",
+	UpdateNewVersionFmt:  "发现新版本 NebulaDesk v%s",
+	UpdateBetaBadge:      "测试版",
+	UpdateReleaseNotes:   "更新日志",
+	UpdateNoNotes:        "此版本暂无详细更新说明。",
+	UpdateDownloadingFmt: "正在下载更新… %s / %s (%d%%)",
+	UpdateVerifyHint:     "下载完成后自动执行 Ed25519 签名与 SHA-256 完整性校验。",
+	UpdateReadyTitle:     "更新已就绪",
+	UpdateReadyDescFmt:   "NebulaDesk v%s 已完成下载与签名验证。点击立即重启即可生效，或稍后在下次启动时自动应用。",
+	UpdateErrorTitle:     "检查更新失败",
+	UpdateManualHint:     "当前为开发构建或系统包管理器安装（如 .deb / .rpm），不支持应用内自替换，请前往 GitHub 下载新版安装包。",
+	UpdateAutoCheckLbl:   "启动时自动检查更新",
+	UpdateBetaChannelLbl: "接收预发布（Beta）版本",
+	UpdateLastCheckFmt:   "上次检查：%s",
+	UpdateCheckNowBtn:    "重新检查",
+	UpdateInstallBtn:     "下载并安装",
+	UpdateDownloadExtBtn: "前往 GitHub 下载 ↗",
+	UpdateRestartNowBtn:  "立即重启",
+	UpdateLaterBtn:       "稍后提醒",
+	UpdateSkipBtn:        "跳过此版本",
+	UpdateCancelDlBtn:    "取消下载",
+	UpdateViewGitHubBtn:  "查看发布页 ↗",
+	UpdateSkippedToast:   "已跳过 v%s",
 }

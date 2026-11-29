@@ -14,6 +14,8 @@ func main() {
 	application := app.NewApp(model.NewDefaultConfigStore())
 
 	mygo.App.WhenReady(func() {
+		mygo.App.SetMenu(application.BuildAppMenu())
+
 		win := mygo.NewWindow(mygo.WindowOptions{
 			Title:         "NebulaDesk — Native NebulaGraph Client",
 			Width:         1380,
@@ -25,7 +27,9 @@ func main() {
 			Content:       ui.View(application.View),
 		})
 		application.Win = win
+		application.StartAutoUpdateLoop()
 		win.OnClose(func(_ *mygo.CloseEvent) {
+			application.StopAutoUpdateLoop()
 			if application.Client != nil {
 				application.Client.Close()
 			}

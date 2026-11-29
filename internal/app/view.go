@@ -75,6 +75,7 @@ func (a *App) View(c *ui.Context) {
 	a.renderSaveSnippetModal(c, t)
 	a.renderExportModal(c, t)
 	a.renderCellPreviewModal(c, t)
+	a.renderUpdateModal(c, t)
 }
 
 func (a *App) applyTheme(c *ui.Context) {
@@ -514,6 +515,9 @@ func (a *App) renderStatusBar(c *ui.Context, t *ui.Theme) {
 			}
 
 			ui.Text(c, tr.ShortcutHint).FontSize(11).TextColor(t.TextMuted).SingleLine()
+
+			// Software version / live update pill (VS Code / Cursor style)
+			a.renderStatusBarUpdatePill(c, t)
 		})
 }
 

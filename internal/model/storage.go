@@ -119,12 +119,32 @@ func (c AIModelConfig) Normalized() AIModelConfig {
 	return out
 }
 
+// UpdateConfig persists user preferences for automatic software updates.
+type UpdateConfig struct {
+	AutoCheck          *bool  `json:"auto_check,omitempty"`          // nil defaults to true
+	IncludePrereleases bool   `json:"include_prereleases,omitempty"` // opt-in beta channel
+	SkippedVersion     string `json:"skipped_version,omitempty"`     // version skipped by user
+	LastCheckAt        string `json:"last_check_at,omitempty"`       // RFC3339 timestamp
+}
+
+// AutoCheckEnabled reports whether background update checks are enabled (defaults to true).
+func (u UpdateConfig) AutoCheckEnabled() bool {
+	return u.AutoCheck == nil || *u.AutoCheck
+}
+
+// SetAutoCheck explicitly sets the background update check preference.
+func (u *UpdateConfig) SetAutoCheck(enabled bool) {
+	v := enabled
+	u.AutoCheck = &v
+}
+
 // AppConfig holds user-persisted connections, query history, snippets, AI settings, and preferences.
 type AppConfig struct {
 	Connections []ConnectionProfile `json:"connections"`
 	History     []QueryHistoryItem  `json:"history"`
 	Snippets    []SavedSnippet      `json:"snippets"`
 	AI          AIModelConfig       `json:"ai,omitempty"`
+	Update      UpdateConfig        `json:"update,omitempty"`
 	ThemeMode   string              `json:"theme_mode"` // "system", "dark", "light"
 	Language    string              `json:"language"`   // "en", "zh"
 	LastConnID  string              `json:"last_conn_id,omitempty"`
