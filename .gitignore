@@ -17,3 +17,6 @@ snapshots/
 .idea/
 .vscode/
 *.swp
+
+# Cloudflare Wrangler cache
+.wrangler/

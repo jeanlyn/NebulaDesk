@@ -1,0 +1,11 @@
+{
+  "name": "nebuladesk-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npx wrangler dev",
+    "deploy": "npm run build && npx wrangler deploy",
+    "deploy:pages": "npm run build && npx wrangler pages deploy . --project-name nebuladesk"
+  }
+}

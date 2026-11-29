@@ -1,0 +1,7 @@
+/en / 301
+/en/ / 301
+/en/* /:splat 301
+/zh-cn /zh/ 301
+/zh-CN /zh/ 301
+/zh-hans /zh/ 301
+/cn /zh/ 301

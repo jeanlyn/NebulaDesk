@@ -1,38 +1,78 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-locale="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NebulaDesk — Native NebulaGraph Desktop Client</title>
-<meta name="description" content="A lightweight, GPU-accelerated, pure-Go native desktop client for NebulaGraph v3. Zero Electron, zero WebView, ~15 MB single binary, instant startup, 0% idle CPU.">
+<meta name="description" content="A lightweight, GPU-accelerated, pure-Go native desktop client for NebulaGraph v3. Zero Electron, zero WebView — ~15 MB single binary, instant startup, 0% idle CPU.">
 <meta property="og:title" content="NebulaDesk — Native NebulaGraph Desktop Client">
-<meta property="og:description" content="GPU-accelerated, pure-Go desktop client for NebulaGraph v3. ~15 MB, instant startup, AI nGQL assistant, interactive graph canvas.">
-<meta property="og:image" content="assets/preview.jpg">
+<meta property="og:description" content="GPU-accelerated, pure-Go desktop client for NebulaGraph v3. ~15 MB binary, instant startup, AI nGQL assistant, and interactive graph canvas.">
+<meta property="og:image" content="https://nebuladesk.jeanlyn.com/assets/preview.jpg">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://nebuladesk.jeanlyn.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nebuladesk.jeanlyn.com/">
+<link rel="alternate" hreflang="en" href="https://nebuladesk.jeanlyn.com/">
+<link rel="alternate" hreflang="zh-Hans" href="https://nebuladesk.jeanlyn.com/zh/">
+<link rel="alternate" hreflang="x-default" href="https://nebuladesk.jeanlyn.com/">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
-<script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="style.css">
+<script>
+(function(){
+  document.documentElement.classList.add("js");
+  try{
+    var t=localStorage.getItem("nebuladesk_theme");
+    if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}
+  }catch(_){}
+})();
+</script>
+<link rel="stylesheet" href="style.css?v=c3d2ba08">
 </head>
 <body>
-<canvas id="stars" aria-hidden="true"></canvas>
+<div class="bg-grid" aria-hidden="true"></div>
 <div class="bg-glow" aria-hidden="true"></div>
+<canvas id="constellation" aria-hidden="true"></canvas>
 
-<!-- ===== Nav ===== -->
+<!-- ===== Top Toolbar ===== -->
 <header class="nav" id="nav">
   <div class="nav-inner">
     <a class="brand" href="#top">
-      <img src="assets/icon.svg" alt="NebulaDesk icon" width="30" height="30">
+      <span class="brand-mark">
+        <img src="assets/icon.svg" alt="NebulaDesk" width="28" height="28">
+      </span>
       <span>NebulaDesk</span>
     </a>
-    <nav class="nav-links">
+
+    <nav class="nav-links" aria-label="Primary">
       <a href="#features">Features</a>
       <a href="#ai">AI Assistant</a>
+      <a href="#shortcuts">Shortcuts</a>
       <a href="#download">Download</a>
     </nav>
-    <a class="btn btn-ghost btn-sm" href="https://github.com/jeanlyn/NebulaDesk" target="_blank" rel="noopener">
-      <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-      <span>GitHub</span>
-    </a>
+
+    <div class="nav-controls">
+      <button
+        type="button"
+        class="tool-btn"
+        id="theme-toggle"
+        aria-label="Toggle color theme"
+        title="Toggle color theme"
+        data-label-light="Light"
+        data-label-dark="Dark">
+        <svg data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg data-icon-moon style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span class="btn-text" data-theme-label>Light</span>
+      </button>
+
+      <div class="lang-switch" role="navigation" aria-label="Switch language">
+        <a class="lang-opt active" href="/" data-lang-switch="en" lang="en" aria-current="page">EN</a>
+        <a class="lang-opt" href="/zh/" data-lang-switch="zh" lang="zh-CN">中文</a>
+      </div>
+
+      <a class="tool-btn" href="https://github.com/jeanlyn/NebulaDesk" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span class="btn-text">GitHub</span>
+      </a>
+    </div>
   </div>
 </header>
 
@@ -42,127 +82,303 @@
   <section class="hero">
     <div class="container">
       <div class="hero-badge reveal">
-        <span class="dot"></span> v0.2.0 &middot; Open Source &middot; macOS / Windows / Linux
+        <span class="dot"></span>
+        <span>v0.2.0 · Open Source · macOS / Windows / Linux</span>
       </div>
       <h1 class="reveal">Nebula<span class="grad">Desk</span></h1>
-      <p class="kicker reveal">The native desktop client for NebulaGraph&nbsp;v3</p>
-      <p class="sub reveal">
-        Lightweight and GPU-accelerated, written in pure Go.
-        Zero Electron, zero WebView &mdash; a single <code>~15&nbsp;MB</code> binary that starts
-        instantly and idles at <code>0%</code> CPU.
-      </p>
+      <p class="kicker reveal">The native desktop client for NebulaGraph v3</p>
+      <p class="sub reveal">Lightweight and GPU-accelerated, written in pure Go with MyGo Native UI. Zero Electron, zero WebView — a single <code>~15 MB</code> binary that starts instantly and idles at <code>0%</code> CPU.</p>
+
       <div class="hero-cta reveal">
-        <a class="btn btn-primary" href="https://github.com/jeanlyn/NebulaDesk/releases" target="_blank" rel="noopener">Download</a>
-        <a class="btn btn-ghost" href="https://github.com/jeanlyn/NebulaDesk" target="_blank" rel="noopener">View on GitHub</a>
+        <div class="dl-split" id="hero-dl-split">
+          <a class="btn btn-primary dl-split-main" id="hero-dl-btn" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-arm64.dmg" download data-artifact="macos-arm64">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span id="hero-dl-label">Download v0.2.0</span>
+          </a>
+          <button type="button" class="btn btn-primary dl-split-toggle" id="hero-dl-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="hero-dl-menu" aria-label="Other platforms" title="Other platforms">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="dl-menu" id="hero-dl-menu" role="menu" aria-label="Other platforms">
+            <div class="dl-menu-head">
+              <span>Other platforms</span>
+              <span class="dl-menu-ver" data-release-tag>v0.2.0</span>
+            </div>
+                        <a class="dl-menu-item" role="menuitem" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-arm64.dmg" download data-artifact="macos-arm64">
+              <span class="dl-menu-name">macOS (Apple Silicon)</span>
+              <span class="dl-menu-size" data-artifact-size="macos-arm64">7.6 MB</span>
+            </a>
+            <a class="dl-menu-item" role="menuitem" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-amd64.dmg" download data-artifact="macos-amd64">
+              <span class="dl-menu-name">macOS (Intel)</span>
+              <span class="dl-menu-size" data-artifact-size="macos-amd64">8.4 MB</span>
+            </a>
+            <a class="dl-menu-item" role="menuitem" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/NebulaDesk-windows-amd64.exe" download data-artifact="windows-amd64">
+              <span class="dl-menu-name">Windows (x64)</span>
+              <span class="dl-menu-size" data-artifact-size="windows-amd64">15.9 MB</span>
+            </a>
+            <a class="dl-menu-item" role="menuitem" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-linux-amd64.tar.gz" download data-artifact="linux-amd64-tar">
+              <span class="dl-menu-name">Linux x64 (.tar.gz)</span>
+              <span class="dl-menu-size" data-artifact-size="linux-amd64-tar">7.9 MB</span>
+            </a>
+            <a class="dl-menu-item" role="menuitem" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk_0.2.0_amd64.deb" download data-artifact="linux-amd64-deb">
+              <span class="dl-menu-name">Linux x64 (.deb)</span>
+              <span class="dl-menu-size" data-artifact-size="linux-amd64-deb">7.4 MB</span>
+            </a>
+            <a class="dl-menu-item" role="menuitem" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-1.x86_64.rpm" download data-artifact="linux-amd64-rpm">
+              <span class="dl-menu-name">Linux x64 (.rpm)</span>
+              <span class="dl-menu-size" data-artifact-size="linux-amd64-rpm">7.4 MB</span>
+            </a>
+            <a class="dl-menu-item" role="menuitem" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-linux-arm64.tar.gz" download data-artifact="linux-arm64-tar">
+              <span class="dl-menu-name">Linux ARM64 (.tar.gz)</span>
+              <span class="dl-menu-size" data-artifact-size="linux-arm64-tar">7.3 MB</span>
+            </a>
+            <a class="dl-menu-item" role="menuitem" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk_0.2.0_arm64.deb" download data-artifact="linux-arm64-deb">
+              <span class="dl-menu-name">Linux ARM64 (.deb)</span>
+              <span class="dl-menu-size" data-artifact-size="linux-arm64-deb">6.8 MB</span>
+            </a>
+            <a class="dl-menu-item" role="menuitem" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-1.aarch64-linux-arm64.rpm" download data-artifact="linux-arm64-rpm">
+              <span class="dl-menu-name">Linux ARM64 (.rpm)</span>
+              <span class="dl-menu-size" data-artifact-size="linux-arm64-rpm">6.8 MB</span>
+            </a>
+            <div class="dl-menu-foot">
+              <a href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/SHA256SUMS.txt" download data-checksums-link>SHA256SUMS.txt</a>
+              <a href="#download" data-menu-close>All releases & changelog →</a>
+            </div>
+          </div>
+        </div>
+        <a class="btn btn-secondary" href="https://github.com/jeanlyn/NebulaDesk" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span>View on GitHub</span>
+        </a>
       </div>
+      <p class="hero-dl-meta reveal" id="hero-dl-meta"></p>
+
       <div class="hero-tags reveal">
-        <span class="tag">CGO_ENABLED=0</span>
-        <span class="tag">Built-in Demo Graph</span>
-        <span class="tag">AI nGQL Assistant</span>
-        <span class="tag">EN / 中文</span>
+        <span class="tag-pill"><span class="tag-dot dot-indigo"></span>CGO_ENABLED=0</span>
+        <span class="tag-pill"><span class="tag-dot dot-emerald"></span>Built-in Demo Spaces</span>
+        <span class="tag-pill"><span class="tag-dot dot-sky"></span>AI nGQL Assistant</span>
+        <span class="tag-pill"><span class="tag-dot dot-pink"></span>EN / 中文 · Dark / Light</span>
       </div>
+
       <figure class="hero-shot reveal">
-        <div class="shot-bar"><i></i><i></i><i></i><span>nebuladesk &mdash; basketballplayer</span></div>
-        <img src="assets/preview.jpg" alt="NebulaDesk showing a nGQL query and an interactive graph of the basketballplayer space" loading="eager">
+        <div class="shot-bar">
+          <i></i><i></i><i></i>
+          <span class="shot-title">nebuladesk — basketballplayer (local://basketballplayer-demo)</span>
+          <span class="shot-status">OK · 26 rows · 15 vertices, 26 edges · 0.85 ms</span>
+        </div>
+        <img src="assets/preview.jpg" alt="NebulaDesk desktop client displaying nGQL editor, schema sidebar, interactive graph canvas, and vertex inspector" loading="eager">
       </figure>
     </div>
   </section>
 
-  <!-- ===== Why ===== -->
-  <section class="section" id="why">
+  <!-- ===== Key Metrics ===== -->
+  <section class="metrics" aria-label="Performance highlights">
     <div class="container">
-      <p class="label reveal">Why NebulaDesk</p>
-      <h2 class="reveal">A graph workbench that feels <span class="grad">instant</span></h2>
-      <div class="grid grid-4">
-        <div class="card reveal">
-          <div class="card-ico">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
-          </div>
-          <h3>True native, ultra-light</h3>
-          <p>No Electron, no Chromium, no JS runtime. Rendered on the GPU &mdash; Metal on macOS, Direct3D&nbsp;11 on Windows, OpenGL on Linux.</p>
+      <div class="metrics-grid reveal">
+        <div class="metric-item">
+          <div class="metric-val accent">~15 MB</div>
+          <div class="metric-lbl">Single native binary</div>
         </div>
-        <div class="card reveal">
-          <div class="card-ico">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
-          </div>
-          <h3>Zero-friction demo</h3>
-          <p>Ships with an in-memory NebulaGraph simulator preloaded with <code>basketballplayer</code> &amp; <code>tech_ecosystem</code> spaces &mdash; try everything offline.</p>
+        <div class="metric-item">
+          <div class="metric-val emerald">0%</div>
+          <div class="metric-lbl">Idle CPU usage</div>
         </div>
-        <div class="card reveal">
-          <div class="card-ico">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="4"/></svg>
-          </div>
-          <h3>Built for big graphs</h3>
-          <p>Strictly <code>LIMIT</code>-bounded expansion, O(N) spatial-hash force layout with an 18&nbsp;ms frame budget, edge culling and dense-graph LOD.</p>
+        <div class="metric-item">
+          <div class="metric-val sky">18 ms</div>
+          <div class="metric-lbl">Force-layout frame budget</div>
         </div>
-        <div class="card reveal">
-          <div class="card-ico">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg>
-          </div>
-          <h3>Bilingual UI</h3>
-          <p>One-click English / 中文 switching in the toolbar, persisted across sessions. Comfortable for global teams.</p>
+        <div class="metric-item">
+          <div class="metric-val">0</div>
+          <div class="metric-lbl">Electron / WebView overhead</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== Features ===== -->
+  <!-- ===== Why NebulaDesk ===== -->
+  <section class="section" id="why">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="label">Why NebulaDesk</p>
+        <h2>A graph workbench that feels <span class="grad">instant</span></h2>
+      </div>
+      <div class="grid grid-4">
+                <div class="card reveal">
+          <div class="card-top"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></div></div>
+          <h3>True native, ultra-light</h3>
+          <p>No Electron, no embedded Chromium, no JS runtime. Rendered directly on the GPU — Metal on macOS, Direct3D 11 on Windows, OpenGL on Linux.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-top"><div class="card-ico emerald"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div></div>
+          <h3>Zero-friction built-in demo</h3>
+          <p>Ships with an in-memory NebulaGraph simulator preloaded with <code>basketballplayer</code> and <code>tech_ecosystem</code> — explore queries and layouts offline.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-top"><div class="card-ico sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7 7.5 10.5 16M17 7.5 13.5 16M7.5 6h9"/></svg></div></div>
+          <h3>Engineered for large graphs</h3>
+          <p>Strictly <code>LIMIT</code>-bounded expansion, O(N) spatial-hash force layout with an 18 ms frame budget, off-screen edge culling, and dense-graph LOD.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-top"><div class="card-ico pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg></div></div>
+          <h3>Bilingual & theme-aware</h3>
+          <p>One-click <code>EN / 中文</code> switching and Dark / Light / System themes in the toolbar, persisted seamlessly across sessions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Editor + AI Spotlight ===== -->
+  <section class="section section-alt" id="ai">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="label">Editor & AI Workflow</p>
+        <h2>Write or generate <span class="grad">verified nGQL</span> in seconds</h2>
+        <p class="section-sub">Pair a Zed-style GPU nGQL editor with a read-only AI assistant that inspects your live schema, samples real vertices, and validates every query before running.</p>
+      </div>
+
+      <div class="workbench reveal">
+        <!-- Left: Desktop-styled nGQL Code Editor -->
+        <div class="wb-pane wb-editor">
+          <div class="wb-bar">
+            <span class="wb-tab">Query 1</span>
+            <span class="wb-run">▶ Run  ⌘⏎</span>
+          </div>
+          <div class="wb-code" aria-label="nGQL editor preview">
+            <div class="code-line"><span class="ln">1</span><span><span class="tok-kw">MATCH</span> p=(v:<span class="tok-type">player</span>)-[e:<span class="tok-type">follow</span>|<span class="tok-type">serve</span>]-&gt;(n:<span class="tok-type">team</span>)</span></div>
+            <div class="code-line"><span class="ln">2</span><span><span class="tok-kw">WHERE</span> v.<span class="tok-type">player</span>.<span class="tok-prop">age</span> &gt; <span class="tok-var">35</span></span></div>
+            <div class="code-line"><span class="ln">3</span><span><span class="tok-kw">RETURN</span> p, <span class="tok-fn">properties</span>(v) <span class="tok-kw">AS</span> info</span></div>
+            <div class="code-line"><span class="ln">4</span><span><span class="tok-kw">LIMIT</span> <span class="tok-var">26</span>;</span></div>
+          </div>
+          <div class="wb-autocomplete" aria-hidden="true">
+            <div class="ac-item active"><span class="ac-badge">T</span><span>player.age</span><span class="ac-meta">int64 · indexed</span></div>
+            <div class="ac-item"><span class="ac-badge">T</span><span>player.name</span><span class="ac-meta">string · indexed</span></div>
+            <div class="ac-item"><span class="ac-badge edge">E</span><span>serve.start_year</span><span class="ac-meta">int64</span></div>
+          </div>
+          <div class="wb-foot">Schema-aware completion · 45+ functions · Multi-tab</div>
+        </div>
+
+        <!-- Right: Desktop-styled AI nGQL Assistant -->
+        <div class="wb-pane wb-ai">
+          <div class="wb-bar">
+            <span class="ai-title">✦ AI nGQL Assistant <span class="kbd">⌘J</span></span>
+            <span class="ai-readonly">Read-only exploration · Data is never modified</span>
+          </div>
+          <div class="ai-body">
+            <div class="ai-prompt-box">
+              <div class="ai-prompt-lbl">Prompt</div>
+              <div>Find players older than 35 and their follow/serve paths to teams, ready for graph visualization.</div>
+            </div>
+            <div class="ai-trace">
+              <div class="trace-step"><span class="trace-pill">Schema</span><span>Inspected space <code>basketballplayer</code> (4 tags, 3 edge types, 4 indexes)</span></div>
+              <div class="trace-step"><span class="trace-pill">Sample</span><span>Sampled <code>player</code> &amp; <code>team</code> vertices — confirmed <code>player.age</code> int property</span></div>
+              <div class="trace-step ok"><span class="trace-pill">Verify</span><span>Validated candidate query · <code>✓ Verified (26 rows)</code> · 0.85 ms</span></div>
+            </div>
+            <div class="ai-result-bar">
+              <span class="ai-verified">✓ Verified · Ready to visualize</span>
+              <div class="ai-actions">
+                <span class="mini-btn">Load</span>
+                <span class="mini-btn primary">Load & Run</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="ai-providers reveal">Works with any OpenAI-compatible API: OpenAI, DeepSeek, Qwen, Ollama, OpenRouter — with one-click Fetch Models.</p>
+    </div>
+  </section>
+
+  <!-- ===== Core Capabilities ===== -->
   <section class="section" id="features">
     <div class="container">
-      <p class="label reveal">Features</p>
-      <h2 class="reveal">Everything between <span class="grad">query and insight</span></h2>
+      <div class="section-head reveal">
+        <p class="label">Capabilities</p>
+        <h2>Everything between <span class="grad">query and insight</span></h2>
+      </div>
       <div class="grid grid-3">
-        <div class="card feature reveal">
-          <div class="card-ico">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
+                <div class="card reveal">
+          <div class="card-top">
+            <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></div>
+            <span class="card-tag">Editor</span>
           </div>
           <h3>nGQL Code Editor</h3>
-          <p>Zed-style GPU editor with nGQL syntax highlighting, schema-aware autocompletion, hover docs, diagnostics and multi-tab workspaces. <code>⌘⏎</code> to run.</p>
+          <p>Custom nGQL syntax highlighting, context- &amp; schema-aware autocompletion (<code>.</code> / <code>:</code> auto-trigger, <code>v.tag.prop</code> &amp; <code>$-.alias</code> chains), bracket auto-closing, hover docs, and diagnostics.</p>
         </div>
-        <div class="card feature ai reveal" id="ai">
-          <div class="card-ico">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>
-          </div>
-          <h3>AI nGQL Assistant <span class="pill">⌘J</span></h3>
-          <p>Explores your live space in read-only mode &mdash; samples real vertices, validates candidate queries &mdash; then returns verified, visualization-ready nGQL with one-click Load&nbsp;&amp;&nbsp;Run. Works with any OpenAI-compatible endpoint: OpenAI, DeepSeek, Qwen, Ollama, OpenRouter.</p>
-        </div>
-        <div class="card feature reveal">
-          <div class="card-ico">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7 7.5 10.5 16M17 7.5 13.5 16M7.5 6h9"/></svg>
+        <div class="card reveal">
+          <div class="card-top">
+            <div class="card-ico sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7 7.5 10.5 16M17 7.5 13.5 16M7.5 6h9"/></svg></div>
+            <span class="card-tag">Canvas</span>
           </div>
           <h3>Interactive Graph Canvas</h3>
-          <p>GPU-drawn 2D canvas with Force, Circular, Tree and Grid layouts, curved Bézier parallel edges, self-loops, neighborhood spotlight, minimap, LOD and SVG / JSON export.</p>
+          <p>GPU-drawn 2D canvas with Force, Circular, Hierarchical Tree, and Grid layouts, curved Bézier parallel &amp; <code>@rank</code> edges, self-loops, 1-hop spotlight, live minimap, and SVG / JSON export.</p>
         </div>
-        <div class="card feature reveal">
-          <div class="card-ico">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        <div class="card reveal">
+          <div class="card-top">
+            <div class="card-ico emerald"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+            <span class="card-tag">Explore</span>
           </div>
-          <h3>Double-click Exploration</h3>
-          <p>Double-click any node to expand its neighborhood with directional, <code>LIMIT</code>-bounded <code>MATCH</code> queries &mdash; merged smoothly into the live canvas, even on super-nodes.</p>
+          <h3>Double-Click Expansion</h3>
+          <p>Double-click any node or use the Inspector for strictly <code>LIMIT</code>-bounded directional expansion (<code>Both</code>, <code>Out →</code>, <code>← In</code>, <code>2-Hop</code>) without stalling on super-nodes.</p>
         </div>
-        <div class="card feature reveal">
-          <div class="card-ico">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+        <div class="card reveal">
+          <div class="card-top">
+            <div class="card-ico pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></div>
+            <span class="card-tag">Results</span>
           </div>
-          <h3>Multi-view Results</h3>
-          <p>Flip between Graph, sortable Table with cell magnifier, formatted JSON and <code>EXPLAIN</code> / <code>PROFILE</code> plans. Export to CSV or JSON in one click.</p>
+          <h3>Multi-View Results &amp; Magnifier</h3>
+          <p>Switch between Graph, sortable/filterable Table with inline cell &amp; row magnifier (formatted Path / JSON preview), formatted JSON, and <code>EXPLAIN</code> / <code>PROFILE</code> physical plans. Export to CSV or JSON.</p>
         </div>
-        <div class="card feature reveal">
-          <div class="card-ico">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg>
+        <div class="card reveal">
+          <div class="card-top">
+            <div class="card-ico amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg></div>
+            <span class="card-tag">Workspace</span>
           </div>
           <h3>Schema, History &amp; Snippets</h3>
-          <p>Auto-refreshed space switcher, expandable schema tree with index indicators, searchable history and persistent favorite snippets.</p>
+          <p>Auto-refreshed space switcher, expandable Schema tree with golden index key indicators, <code>SHOW STATS</code> counts, searchable query history, and persistent favorite snippets.</p>
         </div>
-        <div class="card feature reveal">
-          <div class="card-ico">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M7 8h10v4a5 5 0 0 1-10 0V8zM12 17v5"/></svg>
+        <div class="card reveal">
+          <div class="card-top">
+            <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M7 8h10v4a5 5 0 0 1-10 0V8zM12 17v5"/></svg></div>
+            <span class="card-tag">Clusters</span>
           </div>
           <h3>Connection Manager</h3>
-          <p>Save multiple NebulaGraph v3 cluster profiles &mdash; multi-host seeds, TLS, per-connection default space &mdash; next to the built-in demo engine.</p>
+          <p>Manage multiple saved NebulaGraph v3 cluster profiles — single or multi-host <code>host:port</code> seeds, TLS / SSL toggle, and default space — right next to the built-in demo engine.</p>
         </div>
-        <div class="card feature quote reveal">
-          <p class="big">&ldquo;Instant startup, ~15&nbsp;MB binary, 0% idle CPU &mdash; a graph client that behaves like a native app, because it is one.&rdquo;</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Keyboard Shortcuts ===== -->
+  <section class="section section-alt" id="shortcuts">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="label">Keyboard-First</p>
+        <h2>Built for <span class="grad">speed</span></h2>
+        <p class="section-sub">Navigate schemas, run queries, invoke AI, and explore subgraphs without leaving the keyboard.</p>
+      </div>
+      <div class="grid grid-3">
+                <div class="shortcut-card reveal">
+          <span class="shortcut-action">Run current nGQL query or selection</span>
+          <kbd class="shortcut-keys">⌘⏎ / Ctrl+⏎</kbd>
+        </div>
+        <div class="shortcut-card reveal">
+          <span class="shortcut-action">Schema-aware nGQL autocomplete</span>
+          <kbd class="shortcut-keys">Ctrl+Space / ⌥/</kbd>
+        </div>
+        <div class="shortcut-card reveal">
+          <span class="shortcut-action">Toggle AI nGQL Assistant panel</span>
+          <kbd class="shortcut-keys">⌘J / Ctrl+J</kbd>
+        </div>
+        <div class="shortcut-card reveal">
+          <span class="shortcut-action">Open Connection Manager</span>
+          <kbd class="shortcut-keys">⌘K / Ctrl+K</kbd>
+        </div>
+        <div class="shortcut-card reveal">
+          <span class="shortcut-action">Open or close query tab</span>
+          <kbd class="shortcut-keys">⌘T / ⌘W</kbd>
+        </div>
+        <div class="shortcut-card reveal">
+          <span class="shortcut-action">Toggle Sidebar or Inspector</span>
+          <kbd class="shortcut-keys">⌘B / ⌘I</kbd>
         </div>
       </div>
     </div>
@@ -171,44 +387,119 @@
   <!-- ===== Download ===== -->
   <section class="section" id="download">
     <div class="container">
-      <p class="label reveal">Download</p>
-      <h2 class="reveal">Get NebulaDesk <span class="grad">v0.2.0</span></h2>
-      <p class="section-sub reveal">Pre-built binaries and installers on GitHub Releases.</p>
-      <div class="grid grid-3 dl">
-        <a class="card dl-card reveal" href="https://github.com/jeanlyn/NebulaDesk/releases" target="_blank" rel="noopener">
-          <div class="card-ico">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 12.54c-.03-2.9 2.37-4.29 2.48-4.36-1.35-1.98-3.46-2.25-4.21-2.28-1.79-.18-3.5 1.06-4.4 1.06-.91 0-2.31-1.03-3.8-1-1.95.03-3.75 1.14-4.76 2.88-2.03 3.52-.52 8.74 1.46 11.6.97 1.4 2.12 2.97 3.63 2.91 1.46-.06 2.01-.94 3.77-.94s2.26.94 3.8.91c1.57-.03 2.57-1.42 3.53-2.83 1.11-1.62 1.57-3.19 1.6-3.27-.04-.02-3.07-1.18-3.1-4.68zM14.16 4c.8-.97 1.34-2.32 1.19-3.66-1.15.05-2.55.77-3.38 1.74-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.63z"/></svg>
+      <div class="section-head reveal">
+        <p class="label">Download</p>
+        <h2>Get NebulaDesk <span class="grad">v0.2.0</span></h2>
+        <p class="section-sub">Direct native installer downloads — automatically matched to your OS, or pick any platform below.</p>
+      </div>
+
+      <div class="grid grid-3 dl-grid">
+        <!-- macOS Card -->
+        <div class="card dl-card reveal" data-platform-card="macos">
+          <div class="card-top">
+            <div class="card-ico">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.9 2.37-4.29 2.48-4.36-1.35-1.98-3.46-2.25-4.21-2.28-1.79-.18-3.5 1.06-4.4 1.06-.91 0-2.31-1.03-3.8-1-1.95.03-3.75 1.14-4.76 2.88-2.03 3.52-.52 8.74 1.46 11.6.97 1.4 2.12 2.97 3.63 2.91 1.46-.06 2.01-.94 3.77-.94s2.26.94 3.8.91c1.57-.03 2.57-1.42 3.53-2.83 1.11-1.62 1.57-3.19 1.6-3.27-.04-.02-3.07-1.18-3.1-4.68zM14.16 4c.8-.97 1.34-2.32 1.19-3.66-1.15.05-2.55.77-3.38 1.74-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.63z"/></svg>
+            </div>
+            <div class="dl-badges">
+              <span class="rec-badge" hidden>Detected for this device</span>
+              <span class="card-tag">Metal GPU</span>
+            </div>
           </div>
           <h3>macOS</h3>
-          <p>Apple Silicon &amp; Intel &middot; <code>.dmg</code></p>
-          <span class="dl-link">Download &rarr;</span>
-        </a>
-        <a class="card dl-card reveal" href="https://github.com/jeanlyn/NebulaDesk/releases" target="_blank" rel="noopener">
-          <div class="card-ico">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.45 9.75 2.1v9.45H0V3.45zm10.95-1.5L24 0v11.55H10.95V1.95zM0 12.45h9.75v9.45L0 20.55v-8.1zm10.95 0H24V24l-13.05-1.95V12.45z"/></svg>
+          <p>Apple Silicon (M1–M4) &amp; Intel · <code>.dmg</code></p>
+          <div class="dl-btn-list">
+            <a class="dl-item-btn" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-arm64.dmg" download data-artifact="macos-arm64">
+              <span class="dl-item-name">Apple Silicon (.dmg)</span>
+              <span class="dl-item-size" data-artifact-size="macos-arm64">7.6 MB</span>
+            </a>
+            <a class="dl-item-btn" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-amd64.dmg" download data-artifact="macos-amd64">
+              <span class="dl-item-name">Intel x64 (.dmg)</span>
+              <span class="dl-item-size" data-artifact-size="macos-amd64">8.4 MB</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Windows Card -->
+        <div class="card dl-card reveal" data-platform-card="windows">
+          <div class="card-top">
+            <div class="card-ico sky">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.45 9.75 2.1v9.45H0V3.45zm10.95-1.5L24 0v11.55H10.95V1.95zM0 12.45h9.75v9.45L0 20.55v-8.1zm10.95 0H24V24l-13.05-1.95V12.45z"/></svg>
+            </div>
+            <div class="dl-badges">
+              <span class="rec-badge" hidden>Detected for this device</span>
+              <span class="card-tag">Direct3D 11</span>
+            </div>
           </div>
           <h3>Windows</h3>
-          <p>x64 &middot; <code>.zip</code> / installer</p>
-          <span class="dl-link">Download &rarr;</span>
-        </a>
-        <a class="card dl-card reveal" href="https://github.com/jeanlyn/NebulaDesk/releases" target="_blank" rel="noopener">
-          <div class="card-ico">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-1.9 0-3.2 1.6-3.2 3.6 0 1.5.5 2.9 1.1 4-.9.3-1.7 1-2.2 1.9-.5-.2-1.1-.1-1.5.3-.5.5-.6 1.3-.3 2-.6.6-1 1.5-1 2.4 0 2 1.7 3.3 3.6 3.6.6.8 1.7 1.3 3.5 1.3s2.9-.5 3.5-1.3c1.9-.3 3.6-1.6 3.6-3.6 0-.9-.4-1.8-1-2.4.3-.7.2-1.5-.3-2-.4-.4-1-.5-1.5-.3-.5-.9-1.3-1.6-2.2-1.9.6-1.1 1.1-2.5 1.1-4C15.2 3.6 13.9 2 12 2z"/></svg>
+          <p>64-bit standalone executable · <code>.exe</code></p>
+          <div class="dl-btn-list">
+            <a class="dl-item-btn" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/NebulaDesk-windows-amd64.exe" download data-artifact="windows-amd64">
+              <span class="dl-item-name">Windows x64 (.exe)</span>
+              <span class="dl-item-size" data-artifact-size="windows-amd64">15.9 MB</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Linux Card -->
+        <div class="card dl-card reveal" data-platform-card="linux">
+          <div class="card-top">
+            <div class="card-ico emerald">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-1.9 0-3.2 1.6-3.2 3.6 0 1.5.5 2.9 1.1 4-.9.3-1.7 1-2.2 1.9-.5-.2-1.1-.1-1.5.3-.5.5-.6 1.3-.3 2-.6.6-1 1.5-1 2.4 0 2 1.7 3.3 3.6 3.6.6.8 1.7 1.3 3.5 1.3s2.9-.5 3.5-1.3c1.9-.3 3.6-1.6 3.6-3.6 0-.9-.4-1.8-1-2.4.3-.7.2-1.5-.3-2-.4-.4-1-.5-1.5-.3-.5-.9-1.3-1.6-2.2-1.9.6-1.1 1.1-2.5 1.1-4C15.2 3.6 13.9 2 12 2z"/></svg>
+            </div>
+            <div class="dl-badges">
+              <span class="rec-badge" hidden>Detected for this device</span>
+              <span class="card-tag">OpenGL / CPU</span>
+            </div>
           </div>
           <h3>Linux</h3>
-          <p>x64 &amp; ARM64 &middot; <code>.tar.gz</code></p>
-          <span class="dl-link">Download &rarr;</span>
-        </a>
+          <p>x64 &amp; ARM64 · <code>.tar.gz</code> / <code>.deb</code> / <code>.rpm</code></p>
+          <div class="dl-linux-groups">
+            <div class="dl-linux-row">
+              <span class="dl-arch-lbl">x64 (amd64)</span>
+              <div class="dl-pill-row">
+                <a class="dl-pkg-pill" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-linux-amd64.tar.gz" download data-artifact="linux-amd64-tar">.tar.gz <span data-artifact-size="linux-amd64-tar">7.9 MB</span></a>
+                <a class="dl-pkg-pill" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk_0.2.0_amd64.deb" download data-artifact="linux-amd64-deb">.deb <span data-artifact-size="linux-amd64-deb">7.4 MB</span></a>
+                <a class="dl-pkg-pill" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-1.x86_64.rpm" download data-artifact="linux-amd64-rpm">.rpm <span data-artifact-size="linux-amd64-rpm">7.4 MB</span></a>
+              </div>
+            </div>
+            <div class="dl-linux-row">
+              <span class="dl-arch-lbl">ARM64 (aarch64)</span>
+              <div class="dl-pill-row">
+                <a class="dl-pkg-pill" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-linux-arm64.tar.gz" download data-artifact="linux-arm64-tar">.tar.gz <span data-artifact-size="linux-arm64-tar">7.3 MB</span></a>
+                <a class="dl-pkg-pill" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk_0.2.0_arm64.deb" download data-artifact="linux-arm64-deb">.deb <span data-artifact-size="linux-arm64-deb">6.8 MB</span></a>
+                <a class="dl-pkg-pill" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-1.aarch64-linux-arm64.rpm" download data-artifact="linux-arm64-rpm">.rpm <span data-artifact-size="linux-arm64-rpm">6.8 MB</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="note reveal">
-        <strong>macOS Gatekeeper:</strong> the app isn&rsquo;t notarized yet. After dragging to Applications, run
-        <code>xattr -cr /Applications/NebulaDesk.app</code> &mdash; or allow it via
-        System&nbsp;Settings&nbsp;&rarr;&nbsp;Privacy&nbsp;&amp;&nbsp;Security&nbsp;&rarr;&nbsp;<em>Open Anyway</em>.
-        On Windows SmartScreen, choose <em>More info &rarr; Run anyway</em>.
+
+      <div class="dl-meta-bar reveal">
+        <span>Click any package to download directly</span>
+        <div class="dl-meta-links">
+          <a href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/SHA256SUMS.txt" download data-checksums-link>SHA256SUMS.txt</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a href="https://github.com/jeanlyn/NebulaDesk/releases" target="_blank" rel="noopener">All releases & changelog →</a>
+        </div>
       </div>
-      <div class="note build reveal">
-        <strong>Build from source:</strong> needs only Go &mdash; no C compiler, no Node.js.
-        <code>CGO_ENABLED=0 go build -ldflags="-s -w" -o nebuladesk .</code>
+
+      <div class="notes-grid reveal">
+        <div class="note-box">
+          <h4>macOS Gatekeeper &amp; Windows SmartScreen</h4>
+          <p>Because NebulaDesk is an open-source app not yet notarized with a paid Apple Developer ID, drag <code>NebulaDesk.app</code> to <code>/Applications</code> and run the command below (or open <em>System Settings → Privacy &amp; Security → Open Anyway</em>). On Windows SmartScreen, click <em>More info → Run anyway</em>.</p>
+          <div class="cmd-row">
+            <code>xattr -cr /Applications/NebulaDesk.app</code>
+            <button type="button" class="copy-btn" data-copy="xattr -cr /Applications/NebulaDesk.app" data-copy-label="Copy" data-copied-label="Copied">Copy</button>
+          </div>
+        </div>
+        <div class="note-box">
+          <h4>Build from Source (Go 1.27+, no C compiler or Node.js required)</h4>
+          <p><code>CGO_ENABLED=0</code></p>
+          <div class="cmd-row">
+            <code>CGO_ENABLED=0 go build -ldflags="-s -w" -o nebuladesk .</code>
+            <button type="button" class="copy-btn" data-copy='CGO_ENABLED=0 go build -ldflags="-s -w" -o nebuladesk .' data-copy-label="Copy" data-copied-label="Copied">Copy</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -219,11 +510,14 @@
 <footer class="footer">
   <div class="container footer-inner">
     <div class="footer-brand">
-      <img src="assets/icon.svg" alt="" width="24" height="24">
+      <img src="assets/icon.svg" alt="" width="22" height="22">
       <span>NebulaDesk</span>
     </div>
-    <p class="footer-tag">Built with MyGo Native UI &amp; nebula-go/v3 &middot; &copy; 2026 jeanlyn</p>
+    <p class="footer-tag">Built with MyGo Native UI &amp; nebula-go/v3 · © 2026 jeanlyn</p>
     <div class="footer-links">
+      <a href="/" data-lang-switch="en" lang="en" style="color:var(--text);font-weight:600">English</a>
+      <a href="/zh/" data-lang-switch="zh" lang="zh-CN">简体中文</a>
+      <span class="footer-sep" aria-hidden="true">|</span>
       <a href="https://github.com/jeanlyn/NebulaDesk" target="_blank" rel="noopener">GitHub</a>
       <a href="https://github.com/jeanlyn/NebulaDesk/releases" target="_blank" rel="noopener">Releases</a>
       <a href="https://www.nebula-graph.io/" target="_blank" rel="noopener">NebulaGraph</a>
@@ -231,6 +525,16 @@
   </div>
 </footer>
 
-<script src="script.js"></script>
+<!-- ===== Non-intrusive Browser Language Suggestion ===== -->
+<aside class="lang-banner" id="lang-banner" aria-live="polite">
+  <span>检测到您的浏览器语言为中文，是否切换到简体中文介绍页？</span>
+  <div class="lang-banner-actions">
+    <a class="lang-banner-btn" href="/zh/" data-lang-switch="zh">切换到中文</a>
+    <button type="button" class="lang-banner-close" data-banner-dismiss>Stay in English</button>
+  </div>
+</aside>
+
+<script>window.__NEBULADESK_RELEASE__={"repo":"jeanlyn/NebulaDesk","tag":"v0.2.0","releaseUrl":"https://github.com/jeanlyn/NebulaDesk/releases/tag/v0.2.0","allReleasesUrl":"https://github.com/jeanlyn/NebulaDesk/releases","checksums":{"file":"SHA256SUMS.txt","url":"https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/SHA256SUMS.txt"},"artifacts":{"macos-arm64":{"os":"macos","arch":"arm64","ext":".dmg","file":"nebuladesk-0.2.0-arm64.dmg","size":"7.6 MB","url":"https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-arm64.dmg"},"macos-amd64":{"os":"macos","arch":"amd64","ext":".dmg","file":"nebuladesk-0.2.0-amd64.dmg","size":"8.4 MB","url":"https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-amd64.dmg"},"windows-amd64":{"os":"windows","arch":"amd64","ext":".exe","file":"NebulaDesk-windows-amd64.exe","size":"15.9 MB","url":"https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/NebulaDesk-windows-amd64.exe"},"linux-amd64-tar":{"os":"linux","arch":"amd64","ext":".tar.gz","file":"nebuladesk-0.2.0-linux-amd64.tar.gz","size":"7.9 MB","url":"https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-linux-amd64.tar.gz"},"linux-arm64-tar":{"os":"linux","arch":"arm64","ext":".tar.gz","file":"nebuladesk-0.2.0-linux-arm64.tar.gz","size":"7.3 MB","url":"https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-linux-arm64.tar.gz"},"linux-amd64-deb":{"os":"linux","arch":"amd64","ext":".deb","file":"nebuladesk_0.2.0_amd64.deb","size":"7.4 MB","url":"https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk_0.2.0_amd64.deb"},"linux-arm64-deb":{"os":"linux","arch":"arm64","ext":".deb","file":"nebuladesk_0.2.0_arm64.deb","size":"6.8 MB","url":"https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk_0.2.0_arm64.deb"},"linux-amd64-rpm":{"os":"linux","arch":"amd64","ext":".rpm","file":"nebuladesk-0.2.0-1.x86_64.rpm","size":"7.4 MB","url":"https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-1.x86_64.rpm"},"linux-arm64-rpm":{"os":"linux","arch":"arm64","ext":".rpm","file":"nebuladesk-0.2.0-1.aarch64-linux-arm64.rpm","size":"6.8 MB","url":"https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-1.aarch64-linux-arm64.rpm"}},"labels":{"ctaDownloadFor":"Download for {platform}","ctaDetectedMeta":"Direct download · {file} ({size})","platforms":{"macos-arm64":"macOS (Apple Silicon)","macos-amd64":"macOS (Intel)","windows-amd64":"Windows (x64)","linux-amd64-tar":"Linux x64 (.tar.gz)","linux-arm64-tar":"Linux ARM64 (.tar.gz)","linux-amd64-deb":"Linux x64 (.deb)","linux-arm64-deb":"Linux ARM64 (.deb)","linux-amd64-rpm":"Linux x64 (.rpm)","linux-arm64-rpm":"Linux ARM64 (.rpm)"}}};</script>
+<script src="script.js?v=c302f4f3"></script>
 </body>
 </html>

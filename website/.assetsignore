@@ -1,0 +1,12 @@
+# Exclude build sources and tooling from Cloudflare public static assets
+.wrangler
+.wrangler/**
+wrangler.jsonc
+package.json
+template.html
+README.md
+locales
+locales/**
+scripts
+scripts/**
+.DS_Store

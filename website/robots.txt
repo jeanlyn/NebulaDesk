@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nebuladesk.jeanlyn.com/sitemap.xml

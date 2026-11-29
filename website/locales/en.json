@@ -1,0 +1,200 @@
+{
+  "meta": {
+    "title": "NebulaDesk — Native NebulaGraph Desktop Client",
+    "description": "A lightweight, GPU-accelerated, pure-Go native desktop client for NebulaGraph v3. Zero Electron, zero WebView — ~15 MB single binary, instant startup, 0% idle CPU.",
+    "ogTitle": "NebulaDesk — Native NebulaGraph Desktop Client",
+    "ogDescription": "GPU-accelerated, pure-Go desktop client for NebulaGraph v3. ~15 MB binary, instant startup, AI nGQL assistant, and interactive graph canvas."
+  },
+  "nav": {
+    "features": "Features",
+    "ai": "AI Assistant",
+    "shortcuts": "Shortcuts",
+    "download": "Download",
+    "github": "GitHub",
+    "themeToLight": "Light",
+    "themeToDark": "Dark",
+    "themeLabel": "Toggle color theme",
+    "langLabel": "Switch language"
+  },
+  "langBanner": {
+    "text": "检测到您的浏览器语言为中文，是否切换到简体中文介绍页？",
+    "switch": "切换到中文",
+    "dismiss": "Stay in English"
+  },
+  "hero": {
+    "badge": "v0.2.0 · Open Source · macOS / Windows / Linux",
+    "kicker": "The native desktop client for NebulaGraph v3",
+    "sub": "Lightweight and GPU-accelerated, written in pure Go with MyGo Native UI. Zero Electron, zero WebView — a single <code>~15 MB</code> binary that starts instantly and idles at <code>0%</code> CPU.",
+    "ctaDownload": "Download v0.2.0",
+    "ctaOtherPlatforms": "Other platforms",
+    "ctaDownloadFor": "Download for {platform}",
+    "ctaDetectedMeta": "Direct download · {file} ({size})",
+    "ctaGithub": "View on GitHub",
+    "pillPureGo": "CGO_ENABLED=0",
+    "pillDemo": "Built-in Demo Spaces",
+    "pillAI": "AI nGQL Assistant",
+    "pillBilingual": "EN / 中文 · Dark / Light",
+    "shotTitle": "nebuladesk — basketballplayer (local://basketballplayer-demo)",
+    "shotStatus": "OK · 26 rows · 15 vertices, 26 edges · 0.85 ms",
+    "shotAlt": "NebulaDesk desktop client displaying nGQL editor, schema sidebar, interactive graph canvas, and vertex inspector"
+  },
+  "metrics": {
+    "binaryVal": "~15 MB",
+    "binaryLbl": "Single native binary",
+    "cpuVal": "0%",
+    "cpuLbl": "Idle CPU usage",
+    "budgetVal": "18 ms",
+    "budgetLbl": "Force-layout frame budget",
+    "cgoVal": "0",
+    "cgoLbl": "Electron / WebView overhead"
+  },
+  "why": {
+    "label": "Why NebulaDesk",
+    "title": "A graph workbench that feels <span class=\"grad\">instant</span>",
+    "items": [
+      {
+        "title": "True native, ultra-light",
+        "desc": "No Electron, no embedded Chromium, no JS runtime. Rendered directly on the GPU — Metal on macOS, Direct3D 11 on Windows, OpenGL on Linux."
+      },
+      {
+        "title": "Zero-friction built-in demo",
+        "desc": "Ships with an in-memory NebulaGraph simulator preloaded with <code>basketballplayer</code> and <code>tech_ecosystem</code> — explore queries and layouts offline."
+      },
+      {
+        "title": "Engineered for large graphs",
+        "desc": "Strictly <code>LIMIT</code>-bounded expansion, O(N) spatial-hash force layout with an 18 ms frame budget, off-screen edge culling, and dense-graph LOD."
+      },
+      {
+        "title": "Bilingual & theme-aware",
+        "desc": "One-click <code>EN / 中文</code> switching and Dark / Light / System themes in the toolbar, persisted seamlessly across sessions."
+      }
+    ]
+  },
+  "spotlight": {
+    "label": "Editor & AI Workflow",
+    "title": "Write or generate <span class=\"grad\">verified nGQL</span> in seconds",
+    "sub": "Pair a Zed-style GPU nGQL editor with a read-only AI assistant that inspects your live schema, samples real vertices, and validates every query before running.",
+    "editorTab": "Query 1",
+    "editorRun": "▶ Run  ⌘⏎",
+    "editorStatus": "Schema-aware completion · 45+ functions · Multi-tab",
+    "aiHeader": "✦ AI nGQL Assistant",
+    "aiShortcut": "⌘J",
+    "aiReadonly": "Read-only exploration · Data is never modified",
+    "aiPromptLabel": "Prompt",
+    "aiPrompt": "Find players older than 35 and their follow/serve paths to teams, ready for graph visualization.",
+    "aiStep1Tag": "Schema",
+    "aiStep1Text": "Inspected space <code>basketballplayer</code> (4 tags, 3 edge types, 4 indexes)",
+    "aiStep2Tag": "Sample",
+    "aiStep2Text": "Sampled <code>player</code> &amp; <code>team</code> vertices — confirmed <code>player.age</code> int property",
+    "aiStep3Tag": "Verify",
+    "aiStep3Text": "Validated candidate query · <code>✓ Verified (26 rows)</code> · 0.85 ms",
+    "aiFinalBadge": "✓ Verified · Ready to visualize",
+    "aiLoadBtn": "Load",
+    "aiLoadRunBtn": "Load & Run",
+    "aiProviders": "Works with any OpenAI-compatible API: OpenAI, DeepSeek, Qwen, Ollama, OpenRouter — with one-click Fetch Models."
+  },
+  "features": {
+    "label": "Capabilities",
+    "title": "Everything between <span class=\"grad\">query and insight</span>",
+    "items": [
+      {
+        "tag": "Editor",
+        "title": "nGQL Code Editor",
+        "desc": "Custom nGQL syntax highlighting, context- &amp; schema-aware autocompletion (<code>.</code> / <code>:</code> auto-trigger, <code>v.tag.prop</code> &amp; <code>$-.alias</code> chains), bracket auto-closing, hover docs, and diagnostics."
+      },
+      {
+        "tag": "Canvas",
+        "title": "Interactive Graph Canvas",
+        "desc": "GPU-drawn 2D canvas with Force, Circular, Hierarchical Tree, and Grid layouts, curved Bézier parallel &amp; <code>@rank</code> edges, self-loops, 1-hop spotlight, live minimap, and SVG / JSON export."
+      },
+      {
+        "tag": "Explore",
+        "title": "Double-Click Expansion",
+        "desc": "Double-click any node or use the Inspector for strictly <code>LIMIT</code>-bounded directional expansion (<code>Both</code>, <code>Out →</code>, <code>← In</code>, <code>2-Hop</code>) without stalling on super-nodes."
+      },
+      {
+        "tag": "Results",
+        "title": "Multi-View Results &amp; Magnifier",
+        "desc": "Switch between Graph, sortable/filterable Table with inline cell &amp; row magnifier (formatted Path / JSON preview), formatted JSON, and <code>EXPLAIN</code> / <code>PROFILE</code> physical plans. Export to CSV or JSON."
+      },
+      {
+        "tag": "Workspace",
+        "title": "Schema, History &amp; Snippets",
+        "desc": "Auto-refreshed space switcher, expandable Schema tree with golden index key indicators, <code>SHOW STATS</code> counts, searchable query history, and persistent favorite snippets."
+      },
+      {
+        "tag": "Clusters",
+        "title": "Connection Manager",
+        "desc": "Manage multiple saved NebulaGraph v3 cluster profiles — single or multi-host <code>host:port</code> seeds, TLS / SSL toggle, and default space — right next to the built-in demo engine."
+      }
+    ]
+  },
+  "shortcuts": {
+    "label": "Keyboard-First",
+    "title": "Built for <span class=\"grad\">speed</span>",
+    "sub": "Navigate schemas, run queries, invoke AI, and explore subgraphs without leaving the keyboard.",
+    "items": [
+      { "keys": "⌘⏎ / Ctrl+⏎", "action": "Run current nGQL query or selection" },
+      { "keys": "Ctrl+Space / ⌥/", "action": "Schema-aware nGQL autocomplete" },
+      { "keys": "⌘J / Ctrl+J", "action": "Toggle AI nGQL Assistant panel" },
+      { "keys": "⌘K / Ctrl+K", "action": "Open Connection Manager" },
+      { "keys": "⌘T / ⌘W", "action": "Open or close query tab" },
+      { "keys": "⌘B / ⌘I", "action": "Toggle Sidebar or Inspector" }
+    ]
+  },
+  "download": {
+    "label": "Download",
+    "title": "Get NebulaDesk <span class=\"grad\">v0.2.0</span>",
+    "sub": "Direct native installer downloads — automatically matched to your OS, or pick any platform below.",
+    "recommended": "Detected for this device",
+    "directHint": "Click any package to download directly",
+    "allReleases": "All releases & changelog",
+    "checksums": "SHA256SUMS.txt",
+    "platforms": {
+      "macos-arm64": "macOS (Apple Silicon)",
+      "macos-amd64": "macOS (Intel)",
+      "windows-amd64": "Windows (x64)",
+      "linux-amd64-tar": "Linux x64 (.tar.gz)",
+      "linux-arm64-tar": "Linux ARM64 (.tar.gz)",
+      "linux-amd64-deb": "Linux x64 (.deb)",
+      "linux-arm64-deb": "Linux ARM64 (.deb)",
+      "linux-amd64-rpm": "Linux x64 (.rpm)",
+      "linux-arm64-rpm": "Linux ARM64 (.rpm)"
+    },
+    "macos": {
+      "name": "macOS",
+      "meta": "Apple Silicon (M1–M4) &amp; Intel · <code>.dmg</code>",
+      "arm64": "Apple Silicon (.dmg)",
+      "amd64": "Intel x64 (.dmg)"
+    },
+    "windows": {
+      "name": "Windows",
+      "meta": "64-bit standalone executable · <code>.exe</code>",
+      "amd64": "Windows x64 (.exe)"
+    },
+    "linux": {
+      "name": "Linux",
+      "meta": "x64 &amp; ARM64 · <code>.tar.gz</code> / <code>.deb</code> / <code>.rpm</code>",
+      "x64Label": "x64 (amd64)",
+      "arm64Label": "ARM64 (aarch64)"
+    },
+    "gatekeeperTitle": "macOS Gatekeeper &amp; Windows SmartScreen",
+    "gatekeeperDesc": "Because NebulaDesk is an open-source app not yet notarized with a paid Apple Developer ID, drag <code>NebulaDesk.app</code> to <code>/Applications</code> and run the command below (or open <em>System Settings → Privacy &amp; Security → Open Anyway</em>). On Windows SmartScreen, click <em>More info → Run anyway</em>.",
+    "sourceTitle": "Build from Source (Go 1.27+, no C compiler or Node.js required)",
+    "copy": "Copy",
+    "copied": "Copied"
+  },
+  "footer": {
+    "tagline": "Built with MyGo Native UI &amp; nebula-go/v3 · © 2026 jeanlyn",
+    "github": "GitHub",
+    "releases": "Releases",
+    "nebula": "NebulaGraph"
+  },
+  "notFound": {
+    "title": "404 — Page Not Found · NebulaDesk",
+    "heading": "Vertex not found",
+    "desc": "The page you requested is not in this graph space.",
+    "backEn": "Back to English Home",
+    "backZh": "返回中文首页"
+  }
+}

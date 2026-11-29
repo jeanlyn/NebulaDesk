@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-locale="zh" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NebulaDesk — 原生 NebulaGraph 桌面客户端</title>
+<meta name="description" content="轻量级、GPU 加速的纯 Go 原生 NebulaGraph v3 桌面客户端。无 Electron、无 WebView，单文件仅约 15 MB，秒开启动，空载 0% CPU。">
+<meta property="og:title" content="NebulaDesk — 原生 NebulaGraph 桌面客户端">
+<meta property="og:description" content="GPU 加速的纯 Go 原生 NebulaGraph v3 桌面客户端。~15 MB 单文件、内置 AI nGQL 助手与交互式图谱画布。">
+<meta property="og:image" content="https://nebuladesk.jeanlyn.com/assets/preview.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nebuladesk.jeanlyn.com/zh/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nebuladesk.jeanlyn.com/zh/">
+<link rel="alternate" hreflang="en" href="https://nebuladesk.jeanlyn.com/">
+<link rel="alternate" hreflang="zh-Hans" href="https://nebuladesk.jeanlyn.com/zh/">
+<link rel="alternate" hreflang="x-default" href="https://nebuladesk.jeanlyn.com/">
+<link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+<script>
+(function(){
+  document.documentElement.classList.add("js");
+  try{
+    var t=localStorage.getItem("nebuladesk_theme");
+    if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}
+  }catch(_){}
+})();
+</script>
+<link rel="stylesheet" href="../style.css?v=c3d2ba08">
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+<canvas id="constellation" aria-hidden="true"></canvas>
+
+<!-- ===== Top Toolbar ===== -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">
+        <img src="../assets/icon.svg" alt="NebulaDesk" width="28" height="28">
+      </span>
+      <span>NebulaDesk</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#features">核心功能</a>
+      <a href="#ai">AI 助手</a>
+      <a href="#shortcuts">快捷键</a>
+      <a href="#download">下载</a>
+    </nav>
+
+    <div class="nav-controls">
+      <button
+        type="button"
+        class="tool-btn"
+        id="theme-toggle"
+        aria-label="切换深浅主题"
+        title="切换深浅主题"
+        data-label-light="浅色"
+        data-label-dark="深色">
+        <svg data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg data-icon-moon style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span class="btn-text" data-theme-label>浅色</span>
+      </button>
+
+      <div class="lang-switch" role="navigation" aria-label="切换界面语言">
+        <a class="lang-opt" href="/" data-lang-switch="en" lang="en">EN</a>
+        <a class="lang-opt active" href="/zh/" data-lang-switch="zh" lang="zh-CN" aria-current="page">中文</a>
+      </div>
+
+      <a class="tool-btn" href="https://github.com/jeanlyn/NebulaDesk" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span class="btn-text">GitHub</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge reveal">
+        <span class="dot"></span>
+        <span>v0.2.0 · 开源免费 · macOS / Windows / Linux</span>
+      </div>
+      <h1 class="reveal">Nebula<span class="grad">Desk</span></h1>
+      <p class="kicker reveal">专为 NebulaGraph v3 打造的原生桌面客户端</p>
+      <p class="sub reveal">基于 MyGo Native UI 纯 Go 构建的轻量级 GPU 加速客户端。无 Electron、无内嵌浏览器 — 仅 <code>~15 MB</code> 单文件，秒级启动，静默空载 <code>0%</code> CPU。</p>
+
+      <div class="hero-cta reveal">
+        <div class="dl-split" id="hero-dl-split">
+          <a class="btn btn-primary dl-split-main" id="hero-dl-btn" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-arm64.dmg" download data-artifact="macos-arm64">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span id="hero-dl-label">下载 v0.2.0</span>
+          </a>
+          <button type="button" class="btn btn-primary dl-split-toggle" id="hero-dl-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="hero-dl-menu" aria-label="其他平台" title="其他平台">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="dl-menu" id="hero-dl-menu" role="menu" aria-label="其他平台">
+            <div class="dl-menu-head">
+              <span>其他平台</span>
+              <span class="dl-menu-ver" data-release-tag>v0.2.0</span>
+            </div>
+                        <a class="dl-menu-item" role="menuitem" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-arm64.dmg" download data-artifact="macos-arm64">
+              <span class="dl-menu-name">macOS (Apple Silicon)</span>
+              <span class="dl-menu-size" data-artifact-size="macos-arm64">7.6 MB</span>
+            </a>
+            <a class="dl-menu-item" role="menuitem" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-amd64.dmg" download data-artifact="macos-amd64">
+              <span class="dl-menu-name">macOS (Intel)</span>
+              <span class="dl-menu-size" data-artifact-size="macos-amd64">8.4 MB</span>
+            </a>
+            <a class="dl-menu-item" role="menuitem" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/NebulaDesk-windows-amd64.exe" download data-artifact="windows-amd64">
+              <span class="dl-menu-name">Windows (x64)</span>
+              <span class="dl-menu-size" data-artifact-size="windows-amd64">15.9 MB</span>
+            </a>
+            <a class="dl-menu-item" role="menuitem" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-linux-amd64.tar.gz" download data-artifact="linux-amd64-tar">
+              <span class="dl-menu-name">Linux x64 (.tar.gz)</span>
+              <span class="dl-menu-size" data-artifact-size="linux-amd64-tar">7.9 MB</span>
+            </a>
+            <a class="dl-menu-item" role="menuitem" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk_0.2.0_amd64.deb" download data-artifact="linux-amd64-deb">
+              <span class="dl-menu-name">Linux x64 (.deb)</span>
+              <span class="dl-menu-size" data-artifact-size="linux-amd64-deb">7.4 MB</span>
+            </a>
+            <a class="dl-menu-item" role="menuitem" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-1.x86_64.rpm" download data-artifact="linux-amd64-rpm">
+              <span class="dl-menu-name">Linux x64 (.rpm)</span>
+              <span class="dl-menu-size" data-artifact-size="linux-amd64-rpm">7.4 MB</span>
+            </a>
+            <a class="dl-menu-item" role="menuitem" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-linux-arm64.tar.gz" download data-artifact="linux-arm64-tar">
+              <span class="dl-menu-name">Linux ARM64 (.tar.gz)</span>
+              <span class="dl-menu-size" data-artifact-size="linux-arm64-tar">7.3 MB</span>
+            </a>
+            <a class="dl-menu-item" role="menuitem" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk_0.2.0_arm64.deb" download data-artifact="linux-arm64-deb">
+              <span class="dl-menu-name">Linux ARM64 (.deb)</span>
+              <span class="dl-menu-size" data-artifact-size="linux-arm64-deb">6.8 MB</span>
+            </a>
+            <a class="dl-menu-item" role="menuitem" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-1.aarch64-linux-arm64.rpm" download data-artifact="linux-arm64-rpm">
+              <span class="dl-menu-name">Linux ARM64 (.rpm)</span>
+              <span class="dl-menu-size" data-artifact-size="linux-arm64-rpm">6.8 MB</span>
+            </a>
+            <div class="dl-menu-foot">
+              <a href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/SHA256SUMS.txt" download data-checksums-link>SHA256SUMS.txt 校验文件</a>
+              <a href="#download" data-menu-close>查看全部版本与更新日志 →</a>
+            </div>
+          </div>
+        </div>
+        <a class="btn btn-secondary" href="https://github.com/jeanlyn/NebulaDesk" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span>查看 GitHub</span>
+        </a>
+      </div>
+      <p class="hero-dl-meta reveal" id="hero-dl-meta"></p>
+
+      <div class="hero-tags reveal">
+        <span class="tag-pill"><span class="tag-dot dot-indigo"></span>纯 Go · CGO_ENABLED=0</span>
+        <span class="tag-pill"><span class="tag-dot dot-emerald"></span>内置离线演示引擎</span>
+        <span class="tag-pill"><span class="tag-dot dot-sky"></span>AI nGQL 助手</span>
+        <span class="tag-pill"><span class="tag-dot dot-pink"></span>中英双语 · 深浅主题</span>
+      </div>
+
+      <figure class="hero-shot reveal">
+        <div class="shot-bar">
+          <i></i><i></i><i></i>
+          <span class="shot-title">nebuladesk — basketballplayer (local://basketballplayer-demo)</span>
+          <span class="shot-status">OK · 26 行 · 15 顶点, 26 条边 · 0.85 ms</span>
+        </div>
+        <img src="../assets/preview.jpg" alt="NebulaDesk 桌面客户端界面截图：展示 nGQL 编辑器、Schema 侧边栏、GPU 图谱画布与顶点属性面板" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== Key Metrics ===== -->
+  <section class="metrics" aria-label="Performance highlights">
+    <div class="container">
+      <div class="metrics-grid reveal">
+        <div class="metric-item">
+          <div class="metric-val accent">~15 MB</div>
+          <div class="metric-lbl">原生单文件体积</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val emerald">0%</div>
+          <div class="metric-lbl">静默空载 CPU 占用</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val sky">18 ms</div>
+          <div class="metric-lbl">力导向布局帧时间预算</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">0</div>
+          <div class="metric-lbl">Electron / WebView 依赖</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Why NebulaDesk ===== -->
+  <section class="section" id="why">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="label">为什么选择 NebulaDesk</p>
+        <h2>像本地工具一样<span class="grad">即开即用</span>的图工作台</h2>
+      </div>
+      <div class="grid grid-4">
+                <div class="card reveal">
+          <div class="card-top"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></div></div>
+          <h3>真正原生，极致轻量</h3>
+          <p>告别 Electron、Chromium 与 JS 运行时。直接基于 GPU 渲染 — macOS 使用 Metal，Windows 使用 Direct3D 11，Linux 使用 OpenGL。</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-top"><div class="card-ico emerald"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div></div>
+          <h3>零门槛内置演示引擎</h3>
+          <p>内置内存版 NebulaGraph 模拟器，预置 <code>basketballplayer</code> 与 <code>tech_ecosystem</code> 两个图空间，无需部署集群即可离线体验全部功能。</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-top"><div class="card-ico sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7 7.5 10.5 16M17 7.5 13.5 16M7.5 6h9"/></svg></div></div>
+          <h3>为大规模图谱而生</h3>
+          <p>严格 <code>LIMIT</code> 有界展开、基于 2D 空间哈希的 O(N) 力导向排布（18 ms 帧预算）、视口外边裁剪与高密度 LOD 降级，面对超级节点也不卡顿。</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-top"><div class="card-ico pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg></div></div>
+          <h3>中英双语与深浅主题</h3>
+          <p>顶部工具栏一键切换 <code>中文 / EN</code> 与深色 / 浅色 / 跟随系统主题，配置自动持久化保存。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Editor + AI Spotlight ===== -->
+  <section class="section section-alt" id="ai">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="label">编辑器与 AI 工作流</p>
+        <h2>秒级编写或生成<span class="grad">经验证的 nGQL</span></h2>
+        <p class="section-sub">将 Zed 风格 GPU 原生 nGQL 编辑器与只读 AI 助手结合：自动查看图空间 Schema、采样真实点边并在执行前验证候选语句。</p>
+      </div>
+
+      <div class="workbench reveal">
+        <!-- Left: Desktop-styled nGQL Code Editor -->
+        <div class="wb-pane wb-editor">
+          <div class="wb-bar">
+            <span class="wb-tab">查询 1</span>
+            <span class="wb-run">▶ 执行  ⌘⏎</span>
+          </div>
+          <div class="wb-code" aria-label="nGQL editor preview">
+            <div class="code-line"><span class="ln">1</span><span><span class="tok-kw">MATCH</span> p=(v:<span class="tok-type">player</span>)-[e:<span class="tok-type">follow</span>|<span class="tok-type">serve</span>]-&gt;(n:<span class="tok-type">team</span>)</span></div>
+            <div class="code-line"><span class="ln">2</span><span><span class="tok-kw">WHERE</span> v.<span class="tok-type">player</span>.<span class="tok-prop">age</span> &gt; <span class="tok-var">35</span></span></div>
+            <div class="code-line"><span class="ln">3</span><span><span class="tok-kw">RETURN</span> p, <span class="tok-fn">properties</span>(v) <span class="tok-kw">AS</span> info</span></div>
+            <div class="code-line"><span class="ln">4</span><span><span class="tok-kw">LIMIT</span> <span class="tok-var">26</span>;</span></div>
+          </div>
+          <div class="wb-autocomplete" aria-hidden="true">
+            <div class="ac-item active"><span class="ac-badge">T</span><span>player.age</span><span class="ac-meta">int64 · indexed</span></div>
+            <div class="ac-item"><span class="ac-badge">T</span><span>player.name</span><span class="ac-meta">string · indexed</span></div>
+            <div class="ac-item"><span class="ac-badge edge">E</span><span>serve.start_year</span><span class="ac-meta">int64</span></div>
+          </div>
+          <div class="wb-foot">上下文 Schema 补全 · 45+ 内置函数 · 多标签页</div>
+        </div>
+
+        <!-- Right: Desktop-styled AI nGQL Assistant -->
+        <div class="wb-pane wb-ai">
+          <div class="wb-bar">
+            <span class="ai-title">✦ AI nGQL 助手 <span class="kbd">⌘J</span></span>
+            <span class="ai-readonly">仅执行只读探索 · 不会修改图数据</span>
+          </div>
+          <div class="ai-body">
+            <div class="ai-prompt-box">
+              <div class="ai-prompt-lbl">自然语言提问</div>
+              <div>查找年龄大于 35 岁的球员及其关注和效力球队的关系路径，便于图谱可视化展示。</div>
+            </div>
+            <div class="ai-trace">
+              <div class="trace-step"><span class="trace-pill">查看结构</span><span>读取图空间 <code>basketballplayer</code> Schema（4 个点类型、3 个边类型、4 个索引）</span></div>
+              <div class="trace-step"><span class="trace-pill">采样顶点</span><span>采样 <code>player</code> 与 <code>team</code> 顶点 — 确认 <code>player.age</code> 整型属性</span></div>
+              <div class="trace-step ok"><span class="trace-pill">验证查询</span><span>只读试跑候选语句 · <code>✓ 已验证 (26 行)</code> · 0.85 ms</span></div>
+            </div>
+            <div class="ai-result-bar">
+              <span class="ai-verified">✓ 已验证 · 可直接可视化</span>
+              <div class="ai-actions">
+                <span class="mini-btn">填入编辑器</span>
+                <span class="mini-btn primary">填入并执行</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="ai-providers reveal">兼容任意 OpenAI 接口服务：OpenAI、DeepSeek、通义千问、本地 Ollama、OpenRouter，支持一键获取模型列表与连接测试。</p>
+    </div>
+  </section>
+
+  <!-- ===== Core Capabilities ===== -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="label">核心能力</p>
+        <h2>打通从<span class="grad">查询到图谱洞察</span>的每一步</h2>
+      </div>
+      <div class="grid grid-3">
+                <div class="card reveal">
+          <div class="card-top">
+            <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></div>
+            <span class="card-tag">编辑器</span>
+          </div>
+          <h3>nGQL 代码编辑器</h3>
+          <p>原生 GPU 渲染编辑器，支持 nGQL 语法高亮、上下文与 Schema 感知补全（输入 <code>.</code> / <code>:</code> 自动触发，支持 <code>v.tag.prop</code> 与 <code>$-.alias</code> 链式补全）、括号自动闭合、悬停文档与诊断提示。</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-top">
+            <div class="card-ico sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7 7.5 10.5 16M17 7.5 13.5 16M7.5 6h9"/></svg></div>
+            <span class="card-tag">图谱画布</span>
+          </div>
+          <h3>交互式 GPU 图谱画布</h3>
+          <p>内置力导向、环形、层级树与网格 4 种布局，支持弯曲贝塞尔平行边与 <code>@rank</code> 多重边、自环边、1 跳邻域聚光高亮、实时缩略图以及 SVG / JSON 导出。</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-top">
+            <div class="card-ico emerald"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+            <span class="card-tag">图谱探索</span>
+          </div>
+          <h3>双击与定向展开</h3>
+          <p>双击任意节点或通过属性面板执行有界 <code>LIMIT</code> 定向展开（<code>双向</code>、<code>出边 →</code>、<code>← 入边</code>、<code>2 跳</code>），平滑合并到当前画布，也支持从标量表格列直接提取 VID 跳转子图。</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-top">
+            <div class="card-ico pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></div>
+            <span class="card-tag">多视图结果</span>
+          </div>
+          <h3>多视图结果与单元格放大镜</h3>
+          <p>在图谱、可排序筛选表格（含单元格与整行放大镜弹窗，自动格式化 Path / JSON）、格式化 JSON 与 <code>EXPLAIN</code> / <code>PROFILE</code> 物理执行计划间自由切换，一键导出 CSV 或 JSON。</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-top">
+            <div class="card-ico amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg></div>
+            <span class="card-tag">工作区</span>
+          </div>
+          <h3>Schema 结构、历史与收藏</h3>
+          <p>自动刷新的图空间切换器、可展开 Schema 树（带金色索引标识与悬浮详情）、<code>SHOW STATS</code> 统计数量、可搜索历史记录与本地持久化收藏夹。</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-top">
+            <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M7 8h10v4a5 5 0 0 1-10 0V8zM12 17v5"/></svg></div>
+            <span class="card-tag">集群连接</span>
+          </div>
+          <h3>多集群连接管理</h3>
+          <p>支持管理多个 NebulaGraph v3 集群连接配置 — 单节点或逗号分隔的多 <code>host:port</code> 种子地址、TLS / SSL 加密开关与默认图空间，随时与内置演示引擎一键切换。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Keyboard Shortcuts ===== -->
+  <section class="section section-alt" id="shortcuts">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="label">键盘优先</p>
+        <h2>为<span class="grad">高效探索</span>而设计</h2>
+        <p class="section-sub">无需频繁切换鼠标，用熟悉的工作台快捷键完成查询、AI 辅助与面板控制。</p>
+      </div>
+      <div class="grid grid-3">
+                <div class="shortcut-card reveal">
+          <span class="shortcut-action">执行当前 nGQL 语句（或选中片段）</span>
+          <kbd class="shortcut-keys">⌘⏎ / Ctrl+⏎</kbd>
+        </div>
+        <div class="shortcut-card reveal">
+          <span class="shortcut-action">手动唤起 Schema 感知 nGQL 补全</span>
+          <kbd class="shortcut-keys">Ctrl+Space / ⌥/</kbd>
+        </div>
+        <div class="shortcut-card reveal">
+          <span class="shortcut-action">展开 / 收起 AI nGQL 助手面板</span>
+          <kbd class="shortcut-keys">⌘J / Ctrl+J</kbd>
+        </div>
+        <div class="shortcut-card reveal">
+          <span class="shortcut-action">打开 NebulaGraph 连接管理</span>
+          <kbd class="shortcut-keys">⌘K / Ctrl+K</kbd>
+        </div>
+        <div class="shortcut-card reveal">
+          <span class="shortcut-action">新建或关闭当前查询标签页</span>
+          <kbd class="shortcut-keys">⌘T / ⌘W</kbd>
+        </div>
+        <div class="shortcut-card reveal">
+          <span class="shortcut-action">切换左侧边栏或右侧属性面板</span>
+          <kbd class="shortcut-keys">⌘B / ⌘I</kbd>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Download ===== -->
+  <section class="section" id="download">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="label">下载安装</p>
+        <h2>获取 NebulaDesk <span class="grad">v0.2.0</span></h2>
+        <p class="section-sub">已自动匹配当前系统架构，点击即可直接下载安装包，也可按需选择其他系统或包格式。</p>
+      </div>
+
+      <div class="grid grid-3 dl-grid">
+        <!-- macOS Card -->
+        <div class="card dl-card reveal" data-platform-card="macos">
+          <div class="card-top">
+            <div class="card-ico">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.9 2.37-4.29 2.48-4.36-1.35-1.98-3.46-2.25-4.21-2.28-1.79-.18-3.5 1.06-4.4 1.06-.91 0-2.31-1.03-3.8-1-1.95.03-3.75 1.14-4.76 2.88-2.03 3.52-.52 8.74 1.46 11.6.97 1.4 2.12 2.97 3.63 2.91 1.46-.06 2.01-.94 3.77-.94s2.26.94 3.8.91c1.57-.03 2.57-1.42 3.53-2.83 1.11-1.62 1.57-3.19 1.6-3.27-.04-.02-3.07-1.18-3.1-4.68zM14.16 4c.8-.97 1.34-2.32 1.19-3.66-1.15.05-2.55.77-3.38 1.74-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.63z"/></svg>
+            </div>
+            <div class="dl-badges">
+              <span class="rec-badge" hidden>当前设备推荐</span>
+              <span class="card-tag">Metal GPU</span>
+            </div>
+          </div>
+          <h3>macOS</h3>
+          <p>Apple Silicon (M1–M4) 与 Intel · <code>.dmg</code></p>
+          <div class="dl-btn-list">
+            <a class="dl-item-btn" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-arm64.dmg" download data-artifact="macos-arm64">
+              <span class="dl-item-name">Apple Silicon (.dmg)</span>
+              <span class="dl-item-size" data-artifact-size="macos-arm64">7.6 MB</span>
+            </a>
+            <a class="dl-item-btn" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-amd64.dmg" download data-artifact="macos-amd64">
+              <span class="dl-item-name">Intel x64 (.dmg)</span>
+              <span class="dl-item-size" data-artifact-size="macos-amd64">8.4 MB</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Windows Card -->
+        <div class="card dl-card reveal" data-platform-card="windows">
+          <div class="card-top">
+            <div class="card-ico sky">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.45 9.75 2.1v9.45H0V3.45zm10.95-1.5L24 0v11.55H10.95V1.95zM0 12.45h9.75v9.45L0 20.55v-8.1zm10.95 0H24V24l-13.05-1.95V12.45z"/></svg>
+            </div>
+            <div class="dl-badges">
+              <span class="rec-badge" hidden>当前设备推荐</span>
+              <span class="card-tag">Direct3D 11</span>
+            </div>
+          </div>
+          <h3>Windows</h3>
+          <p>64 位绿色单文件可执行程序 · <code>.exe</code></p>
+          <div class="dl-btn-list">
+            <a class="dl-item-btn" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/NebulaDesk-windows-amd64.exe" download data-artifact="windows-amd64">
+              <span class="dl-item-name">Windows x64 (.exe)</span>
+              <span class="dl-item-size" data-artifact-size="windows-amd64">15.9 MB</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Linux Card -->
+        <div class="card dl-card reveal" data-platform-card="linux">
+          <div class="card-top">
+            <div class="card-ico emerald">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-1.9 0-3.2 1.6-3.2 3.6 0 1.5.5 2.9 1.1 4-.9.3-1.7 1-2.2 1.9-.5-.2-1.1-.1-1.5.3-.5.5-.6 1.3-.3 2-.6.6-1 1.5-1 2.4 0 2 1.7 3.3 3.6 3.6.6.8 1.7 1.3 3.5 1.3s2.9-.5 3.5-1.3c1.9-.3 3.6-1.6 3.6-3.6 0-.9-.4-1.8-1-2.4.3-.7.2-1.5-.3-2-.4-.4-1-.5-1.5-.3-.5-.9-1.3-1.6-2.2-1.9.6-1.1 1.1-2.5 1.1-4C15.2 3.6 13.9 2 12 2z"/></svg>
+            </div>
+            <div class="dl-badges">
+              <span class="rec-badge" hidden>当前设备推荐</span>
+              <span class="card-tag">OpenGL / CPU</span>
+            </div>
+          </div>
+          <h3>Linux</h3>
+          <p>x64 与 ARM64 · <code>.tar.gz</code> / <code>.deb</code> / <code>.rpm</code></p>
+          <div class="dl-linux-groups">
+            <div class="dl-linux-row">
+              <span class="dl-arch-lbl">x64 (amd64)</span>
+              <div class="dl-pill-row">
+                <a class="dl-pkg-pill" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-linux-amd64.tar.gz" download data-artifact="linux-amd64-tar">.tar.gz <span data-artifact-size="linux-amd64-tar">7.9 MB</span></a>
+                <a class="dl-pkg-pill" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk_0.2.0_amd64.deb" download data-artifact="linux-amd64-deb">.deb <span data-artifact-size="linux-amd64-deb">7.4 MB</span></a>
+                <a class="dl-pkg-pill" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-1.x86_64.rpm" download data-artifact="linux-amd64-rpm">.rpm <span data-artifact-size="linux-amd64-rpm">7.4 MB</span></a>
+              </div>
+            </div>
+            <div class="dl-linux-row">
+              <span class="dl-arch-lbl">ARM64 (aarch64)</span>
+              <div class="dl-pill-row">
+                <a class="dl-pkg-pill" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-linux-arm64.tar.gz" download data-artifact="linux-arm64-tar">.tar.gz <span data-artifact-size="linux-arm64-tar">7.3 MB</span></a>
+                <a class="dl-pkg-pill" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk_0.2.0_arm64.deb" download data-artifact="linux-arm64-deb">.deb <span data-artifact-size="linux-arm64-deb">6.8 MB</span></a>
+                <a class="dl-pkg-pill" href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-1.aarch64-linux-arm64.rpm" download data-artifact="linux-arm64-rpm">.rpm <span data-artifact-size="linux-arm64-rpm">6.8 MB</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dl-meta-bar reveal">
+        <span>点击任意安装包直接开始下载</span>
+        <div class="dl-meta-links">
+          <a href="https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/SHA256SUMS.txt" download data-checksums-link>SHA256SUMS.txt 校验文件</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a href="https://github.com/jeanlyn/NebulaDesk/releases" target="_blank" rel="noopener">查看全部版本与更新日志 →</a>
+        </div>
+      </div>
+
+      <div class="notes-grid reveal">
+        <div class="note-box">
+          <h4>macOS Gatekeeper 与 Windows SmartScreen 说明</h4>
+          <p>开源版本暂未进行 Apple 付费公证。将 <code>NebulaDesk.app</code> 拖入 <code>/Applications</code> 后，在终端执行下方命令（或在 <em>系统设置 → 隐私与安全性 → 仍要打开</em> 放行）。Windows 若出现 SmartScreen 提示，点击 <em>更多信息 → 仍要运行</em> 即可。</p>
+          <div class="cmd-row">
+            <code>xattr -cr /Applications/NebulaDesk.app</code>
+            <button type="button" class="copy-btn" data-copy="xattr -cr /Applications/NebulaDesk.app" data-copy-label="复制" data-copied-label="已复制">复制</button>
+          </div>
+        </div>
+        <div class="note-box">
+          <h4>从源码构建（仅需 Go 1.27+，无需 C 编译器与 Node.js）</h4>
+          <p><code>CGO_ENABLED=0</code></p>
+          <div class="cmd-row">
+            <code>CGO_ENABLED=0 go build -ldflags="-s -w" -o nebuladesk .</code>
+            <button type="button" class="copy-btn" data-copy='CGO_ENABLED=0 go build -ldflags="-s -w" -o nebuladesk .' data-copy-label="复制" data-copied-label="已复制">复制</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="../assets/icon.svg" alt="" width="22" height="22">
+      <span>NebulaDesk</span>
+    </div>
+    <p class="footer-tag">基于 MyGo Native UI 与 nebula-go/v3 构建 · © 2026 jeanlyn</p>
+    <div class="footer-links">
+      <a href="/" data-lang-switch="en" lang="en">English</a>
+      <a href="/zh/" data-lang-switch="zh" lang="zh-CN" style="color:var(--text);font-weight:600">简体中文</a>
+      <span class="footer-sep" aria-hidden="true">|</span>
+      <a href="https://github.com/jeanlyn/NebulaDesk" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/jeanlyn/NebulaDesk/releases" target="_blank" rel="noopener">版本发布</a>
+      <a href="https://www.nebula-graph.io/" target="_blank" rel="noopener">NebulaGraph 官网</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Non-intrusive Browser Language Suggestion ===== -->
+<aside class="lang-banner" id="lang-banner" aria-live="polite">
+  <span>Prefer English? Switch to the English introduction page.</span>
+  <div class="lang-banner-actions">
+    <a class="lang-banner-btn" href="/" data-lang-switch="en">Switch to English</a>
+    <button type="button" class="lang-banner-close" data-banner-dismiss>留在中文页</button>
+  </div>
+</aside>
+
+<script>window.__NEBULADESK_RELEASE__={"repo":"jeanlyn/NebulaDesk","tag":"v0.2.0","releaseUrl":"https://github.com/jeanlyn/NebulaDesk/releases/tag/v0.2.0","allReleasesUrl":"https://github.com/jeanlyn/NebulaDesk/releases","checksums":{"file":"SHA256SUMS.txt","url":"https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/SHA256SUMS.txt"},"artifacts":{"macos-arm64":{"os":"macos","arch":"arm64","ext":".dmg","file":"nebuladesk-0.2.0-arm64.dmg","size":"7.6 MB","url":"https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-arm64.dmg"},"macos-amd64":{"os":"macos","arch":"amd64","ext":".dmg","file":"nebuladesk-0.2.0-amd64.dmg","size":"8.4 MB","url":"https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-amd64.dmg"},"windows-amd64":{"os":"windows","arch":"amd64","ext":".exe","file":"NebulaDesk-windows-amd64.exe","size":"15.9 MB","url":"https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/NebulaDesk-windows-amd64.exe"},"linux-amd64-tar":{"os":"linux","arch":"amd64","ext":".tar.gz","file":"nebuladesk-0.2.0-linux-amd64.tar.gz","size":"7.9 MB","url":"https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-linux-amd64.tar.gz"},"linux-arm64-tar":{"os":"linux","arch":"arm64","ext":".tar.gz","file":"nebuladesk-0.2.0-linux-arm64.tar.gz","size":"7.3 MB","url":"https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-linux-arm64.tar.gz"},"linux-amd64-deb":{"os":"linux","arch":"amd64","ext":".deb","file":"nebuladesk_0.2.0_amd64.deb","size":"7.4 MB","url":"https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk_0.2.0_amd64.deb"},"linux-arm64-deb":{"os":"linux","arch":"arm64","ext":".deb","file":"nebuladesk_0.2.0_arm64.deb","size":"6.8 MB","url":"https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk_0.2.0_arm64.deb"},"linux-amd64-rpm":{"os":"linux","arch":"amd64","ext":".rpm","file":"nebuladesk-0.2.0-1.x86_64.rpm","size":"7.4 MB","url":"https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-1.x86_64.rpm"},"linux-arm64-rpm":{"os":"linux","arch":"arm64","ext":".rpm","file":"nebuladesk-0.2.0-1.aarch64-linux-arm64.rpm","size":"6.8 MB","url":"https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-1.aarch64-linux-arm64.rpm"}},"labels":{"ctaDownloadFor":"下载 {platform} 版","ctaDetectedMeta":"直接下载 · {file} ({size})","platforms":{"macos-arm64":"macOS (Apple Silicon)","macos-amd64":"macOS (Intel)","windows-amd64":"Windows (x64)","linux-amd64-tar":"Linux x64 (.tar.gz)","linux-arm64-tar":"Linux ARM64 (.tar.gz)","linux-amd64-deb":"Linux x64 (.deb)","linux-arm64-deb":"Linux ARM64 (.deb)","linux-amd64-rpm":"Linux x64 (.rpm)","linux-arm64-rpm":"Linux ARM64 (.rpm)"}}};</script>
+<script src="../script.js?v=c302f4f3"></script>
+</body>
+</html>

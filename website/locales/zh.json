@@ -1,0 +1,200 @@
+{
+  "meta": {
+    "title": "NebulaDesk — 原生 NebulaGraph 桌面客户端",
+    "description": "轻量级、GPU 加速的纯 Go 原生 NebulaGraph v3 桌面客户端。无 Electron、无 WebView，单文件仅约 15 MB，秒开启动，空载 0% CPU。",
+    "ogTitle": "NebulaDesk — 原生 NebulaGraph 桌面客户端",
+    "ogDescription": "GPU 加速的纯 Go 原生 NebulaGraph v3 桌面客户端。~15 MB 单文件、内置 AI nGQL 助手与交互式图谱画布。"
+  },
+  "nav": {
+    "features": "核心功能",
+    "ai": "AI 助手",
+    "shortcuts": "快捷键",
+    "download": "下载",
+    "github": "GitHub",
+    "themeToLight": "浅色",
+    "themeToDark": "深色",
+    "themeLabel": "切换深浅主题",
+    "langLabel": "切换界面语言"
+  },
+  "langBanner": {
+    "text": "Prefer English? Switch to the English introduction page.",
+    "switch": "Switch to English",
+    "dismiss": "留在中文页"
+  },
+  "hero": {
+    "badge": "v0.2.0 · 开源免费 · macOS / Windows / Linux",
+    "kicker": "专为 NebulaGraph v3 打造的原生桌面客户端",
+    "sub": "基于 MyGo Native UI 纯 Go 构建的轻量级 GPU 加速客户端。无 Electron、无内嵌浏览器 — 仅 <code>~15 MB</code> 单文件，秒级启动，静默空载 <code>0%</code> CPU。",
+    "ctaDownload": "下载 v0.2.0",
+    "ctaOtherPlatforms": "其他平台",
+    "ctaDownloadFor": "下载 {platform} 版",
+    "ctaDetectedMeta": "直接下载 · {file} ({size})",
+    "ctaGithub": "查看 GitHub",
+    "pillPureGo": "纯 Go · CGO_ENABLED=0",
+    "pillDemo": "内置离线演示引擎",
+    "pillAI": "AI nGQL 助手",
+    "pillBilingual": "中英双语 · 深浅主题",
+    "shotTitle": "nebuladesk — basketballplayer (local://basketballplayer-demo)",
+    "shotStatus": "OK · 26 行 · 15 顶点, 26 条边 · 0.85 ms",
+    "shotAlt": "NebulaDesk 桌面客户端界面截图：展示 nGQL 编辑器、Schema 侧边栏、GPU 图谱画布与顶点属性面板"
+  },
+  "metrics": {
+    "binaryVal": "~15 MB",
+    "binaryLbl": "原生单文件体积",
+    "cpuVal": "0%",
+    "cpuLbl": "静默空载 CPU 占用",
+    "budgetVal": "18 ms",
+    "budgetLbl": "力导向布局帧时间预算",
+    "cgoVal": "0",
+    "cgoLbl": "Electron / WebView 依赖"
+  },
+  "why": {
+    "label": "为什么选择 NebulaDesk",
+    "title": "像本地工具一样<span class=\"grad\">即开即用</span>的图工作台",
+    "items": [
+      {
+        "title": "真正原生，极致轻量",
+        "desc": "告别 Electron、Chromium 与 JS 运行时。直接基于 GPU 渲染 — macOS 使用 Metal，Windows 使用 Direct3D 11，Linux 使用 OpenGL。"
+      },
+      {
+        "title": "零门槛内置演示引擎",
+        "desc": "内置内存版 NebulaGraph 模拟器，预置 <code>basketballplayer</code> 与 <code>tech_ecosystem</code> 两个图空间，无需部署集群即可离线体验全部功能。"
+      },
+      {
+        "title": "为大规模图谱而生",
+        "desc": "严格 <code>LIMIT</code> 有界展开、基于 2D 空间哈希的 O(N) 力导向排布（18 ms 帧预算）、视口外边裁剪与高密度 LOD 降级，面对超级节点也不卡顿。"
+      },
+      {
+        "title": "中英双语与深浅主题",
+        "desc": "顶部工具栏一键切换 <code>中文 / EN</code> 与深色 / 浅色 / 跟随系统主题，配置自动持久化保存。"
+      }
+    ]
+  },
+  "spotlight": {
+    "label": "编辑器与 AI 工作流",
+    "title": "秒级编写或生成<span class=\"grad\">经验证的 nGQL</span>",
+    "sub": "将 Zed 风格 GPU 原生 nGQL 编辑器与只读 AI 助手结合：自动查看图空间 Schema、采样真实点边并在执行前验证候选语句。",
+    "editorTab": "查询 1",
+    "editorRun": "▶ 执行  ⌘⏎",
+    "editorStatus": "上下文 Schema 补全 · 45+ 内置函数 · 多标签页",
+    "aiHeader": "✦ AI nGQL 助手",
+    "aiShortcut": "⌘J",
+    "aiReadonly": "仅执行只读探索 · 不会修改图数据",
+    "aiPromptLabel": "自然语言提问",
+    "aiPrompt": "查找年龄大于 35 岁的球员及其关注和效力球队的关系路径，便于图谱可视化展示。",
+    "aiStep1Tag": "查看结构",
+    "aiStep1Text": "读取图空间 <code>basketballplayer</code> Schema（4 个点类型、3 个边类型、4 个索引）",
+    "aiStep2Tag": "采样顶点",
+    "aiStep2Text": "采样 <code>player</code> 与 <code>team</code> 顶点 — 确认 <code>player.age</code> 整型属性",
+    "aiStep3Tag": "验证查询",
+    "aiStep3Text": "只读试跑候选语句 · <code>✓ 已验证 (26 行)</code> · 0.85 ms",
+    "aiFinalBadge": "✓ 已验证 · 可直接可视化",
+    "aiLoadBtn": "填入编辑器",
+    "aiLoadRunBtn": "填入并执行",
+    "aiProviders": "兼容任意 OpenAI 接口服务：OpenAI、DeepSeek、通义千问、本地 Ollama、OpenRouter，支持一键获取模型列表与连接测试。"
+  },
+  "features": {
+    "label": "核心能力",
+    "title": "打通从<span class=\"grad\">查询到图谱洞察</span>的每一步",
+    "items": [
+      {
+        "tag": "编辑器",
+        "title": "nGQL 代码编辑器",
+        "desc": "原生 GPU 渲染编辑器，支持 nGQL 语法高亮、上下文与 Schema 感知补全（输入 <code>.</code> / <code>:</code> 自动触发，支持 <code>v.tag.prop</code> 与 <code>$-.alias</code> 链式补全）、括号自动闭合、悬停文档与诊断提示。"
+      },
+      {
+        "tag": "图谱画布",
+        "title": "交互式 GPU 图谱画布",
+        "desc": "内置力导向、环形、层级树与网格 4 种布局，支持弯曲贝塞尔平行边与 <code>@rank</code> 多重边、自环边、1 跳邻域聚光高亮、实时缩略图以及 SVG / JSON 导出。"
+      },
+      {
+        "tag": "图谱探索",
+        "title": "双击与定向展开",
+        "desc": "双击任意节点或通过属性面板执行有界 <code>LIMIT</code> 定向展开（<code>双向</code>、<code>出边 →</code>、<code>← 入边</code>、<code>2 跳</code>），平滑合并到当前画布，也支持从标量表格列直接提取 VID 跳转子图。"
+      },
+      {
+        "tag": "多视图结果",
+        "title": "多视图结果与单元格放大镜",
+        "desc": "在图谱、可排序筛选表格（含单元格与整行放大镜弹窗，自动格式化 Path / JSON）、格式化 JSON 与 <code>EXPLAIN</code> / <code>PROFILE</code> 物理执行计划间自由切换，一键导出 CSV 或 JSON。"
+      },
+      {
+        "tag": "工作区",
+        "title": "Schema 结构、历史与收藏",
+        "desc": "自动刷新的图空间切换器、可展开 Schema 树（带金色索引标识与悬浮详情）、<code>SHOW STATS</code> 统计数量、可搜索历史记录与本地持久化收藏夹。"
+      },
+      {
+        "tag": "集群连接",
+        "title": "多集群连接管理",
+        "desc": "支持管理多个 NebulaGraph v3 集群连接配置 — 单节点或逗号分隔的多 <code>host:port</code> 种子地址、TLS / SSL 加密开关与默认图空间，随时与内置演示引擎一键切换。"
+      }
+    ]
+  },
+  "shortcuts": {
+    "label": "键盘优先",
+    "title": "为<span class=\"grad\">高效探索</span>而设计",
+    "sub": "无需频繁切换鼠标，用熟悉的工作台快捷键完成查询、AI 辅助与面板控制。",
+    "items": [
+      { "keys": "⌘⏎ / Ctrl+⏎", "action": "执行当前 nGQL 语句（或选中片段）" },
+      { "keys": "Ctrl+Space / ⌥/", "action": "手动唤起 Schema 感知 nGQL 补全" },
+      { "keys": "⌘J / Ctrl+J", "action": "展开 / 收起 AI nGQL 助手面板" },
+      { "keys": "⌘K / Ctrl+K", "action": "打开 NebulaGraph 连接管理" },
+      { "keys": "⌘T / ⌘W", "action": "新建或关闭当前查询标签页" },
+      { "keys": "⌘B / ⌘I", "action": "切换左侧边栏或右侧属性面板" }
+    ]
+  },
+  "download": {
+    "label": "下载安装",
+    "title": "获取 NebulaDesk <span class=\"grad\">v0.2.0</span>",
+    "sub": "已自动匹配当前系统架构，点击即可直接下载安装包，也可按需选择其他系统或包格式。",
+    "recommended": "当前设备推荐",
+    "directHint": "点击任意安装包直接开始下载",
+    "allReleases": "查看全部版本与更新日志",
+    "checksums": "SHA256SUMS.txt 校验文件",
+    "platforms": {
+      "macos-arm64": "macOS (Apple Silicon)",
+      "macos-amd64": "macOS (Intel)",
+      "windows-amd64": "Windows (x64)",
+      "linux-amd64-tar": "Linux x64 (.tar.gz)",
+      "linux-arm64-tar": "Linux ARM64 (.tar.gz)",
+      "linux-amd64-deb": "Linux x64 (.deb)",
+      "linux-arm64-deb": "Linux ARM64 (.deb)",
+      "linux-amd64-rpm": "Linux x64 (.rpm)",
+      "linux-arm64-rpm": "Linux ARM64 (.rpm)"
+    },
+    "macos": {
+      "name": "macOS",
+      "meta": "Apple Silicon (M1–M4) 与 Intel · <code>.dmg</code>",
+      "arm64": "Apple Silicon (.dmg)",
+      "amd64": "Intel x64 (.dmg)"
+    },
+    "windows": {
+      "name": "Windows",
+      "meta": "64 位绿色单文件可执行程序 · <code>.exe</code>",
+      "amd64": "Windows x64 (.exe)"
+    },
+    "linux": {
+      "name": "Linux",
+      "meta": "x64 与 ARM64 · <code>.tar.gz</code> / <code>.deb</code> / <code>.rpm</code>",
+      "x64Label": "x64 (amd64)",
+      "arm64Label": "ARM64 (aarch64)"
+    },
+    "gatekeeperTitle": "macOS Gatekeeper 与 Windows SmartScreen 说明",
+    "gatekeeperDesc": "开源版本暂未进行 Apple 付费公证。将 <code>NebulaDesk.app</code> 拖入 <code>/Applications</code> 后，在终端执行下方命令（或在 <em>系统设置 → 隐私与安全性 → 仍要打开</em> 放行）。Windows 若出现 SmartScreen 提示，点击 <em>更多信息 → 仍要运行</em> 即可。",
+    "sourceTitle": "从源码构建（仅需 Go 1.27+，无需 C 编译器与 Node.js）",
+    "copy": "复制",
+    "copied": "已复制"
+  },
+  "footer": {
+    "tagline": "基于 MyGo Native UI 与 nebula-go/v3 构建 · © 2026 jeanlyn",
+    "github": "GitHub",
+    "releases": "版本发布",
+    "nebula": "NebulaGraph 官网"
+  },
+  "notFound": {
+    "title": "404 — 页面未找到 · NebulaDesk",
+    "heading": "未找到目标顶点",
+    "desc": "您访问的页面不在这个图空间中。",
+    "backEn": "Back to English Home",
+    "backZh": "返回中文首页"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "defaultLocale": "en",
+  "siteUrl": "https://nebuladesk.jeanlyn.com",
+  "version": "v0.2.0",
+  "repo": "jeanlyn/NebulaDesk",
+  "releases": {
+    "tag": "v0.2.0",
+    "baseUrl": "https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0",
+    "releaseUrl": "https://github.com/jeanlyn/NebulaDesk/releases/tag/v0.2.0",
+    "allReleasesUrl": "https://github.com/jeanlyn/NebulaDesk/releases",
+    "checksums": {
+      "file": "SHA256SUMS.txt",
+      "url": "https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/SHA256SUMS.txt"
+    },
+    "artifacts": {
+      "macos-arm64": {
+        "os": "macos",
+        "arch": "arm64",
+        "ext": ".dmg",
+        "file": "nebuladesk-0.2.0-arm64.dmg",
+        "size": "7.6 MB",
+        "url": "https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-arm64.dmg"
+      },
+      "macos-amd64": {
+        "os": "macos",
+        "arch": "amd64",
+        "ext": ".dmg",
+        "file": "nebuladesk-0.2.0-amd64.dmg",
+        "size": "8.4 MB",
+        "url": "https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-amd64.dmg"
+      },
+      "windows-amd64": {
+        "os": "windows",
+        "arch": "amd64",
+        "ext": ".exe",
+        "file": "NebulaDesk-windows-amd64.exe",
+        "size": "15.9 MB",
+        "url": "https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/NebulaDesk-windows-amd64.exe"
+      },
+      "linux-amd64-tar": {
+        "os": "linux",
+        "arch": "amd64",
+        "ext": ".tar.gz",
+        "file": "nebuladesk-0.2.0-linux-amd64.tar.gz",
+        "size": "7.9 MB",
+        "url": "https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-linux-amd64.tar.gz"
+      },
+      "linux-arm64-tar": {
+        "os": "linux",
+        "arch": "arm64",
+        "ext": ".tar.gz",
+        "file": "nebuladesk-0.2.0-linux-arm64.tar.gz",
+        "size": "7.3 MB",
+        "url": "https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-linux-arm64.tar.gz"
+      },
+      "linux-amd64-deb": {
+        "os": "linux",
+        "arch": "amd64",
+        "ext": ".deb",
+        "file": "nebuladesk_0.2.0_amd64.deb",
+        "size": "7.4 MB",
+        "url": "https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk_0.2.0_amd64.deb"
+      },
+      "linux-arm64-deb": {
+        "os": "linux",
+        "arch": "arm64",
+        "ext": ".deb",
+        "file": "nebuladesk_0.2.0_arm64.deb",
+        "size": "6.8 MB",
+        "url": "https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk_0.2.0_arm64.deb"
+      },
+      "linux-amd64-rpm": {
+        "os": "linux",
+        "arch": "amd64",
+        "ext": ".rpm",
+        "file": "nebuladesk-0.2.0-1.x86_64.rpm",
+        "size": "7.4 MB",
+        "url": "https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-1.x86_64.rpm"
+      },
+      "linux-arm64-rpm": {
+        "os": "linux",
+        "arch": "arm64",
+        "ext": ".rpm",
+        "file": "nebuladesk-0.2.0-1.aarch64-linux-arm64.rpm",
+        "size": "6.8 MB",
+        "url": "https://github.com/jeanlyn/NebulaDesk/releases/download/v0.2.0/nebuladesk-0.2.0-1.aarch64-linux-arm64.rpm"
+      }
+    }
+  },
+  "locales": [
+    {
+      "code": "en",
+      "htmlLang": "en",
+      "hreflang": "en",
+      "path": "/",
+      "output": "index.html",
+      "shortLabel": "EN",
+      "nativeLabel": "English",
+      "browserPrefixes": ["en"]
+    },
+    {
+      "code": "zh",
+      "htmlLang": "zh-CN",
+      "hreflang": "zh-Hans",
+      "path": "/zh/",
+      "output": "zh/index.html",
+      "shortLabel": "中文",
+      "nativeLabel": "简体中文",
+      "browserPrefixes": ["zh"]
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="{{htmlLang}}" data-locale="{{localeCode}}" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{meta.title}}</title>
+<meta name="description" content="{{meta.description}}">
+<meta property="og:title" content="{{meta.ogTitle}}">
+<meta property="og:description" content="{{meta.ogDescription}}">
+<meta property="og:image" content="{{ogImage}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{canonicalUrl}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{{canonicalUrl}}">
+{{hreflangLinks}}
+<link rel="icon" type="image/svg+xml" href="{{assetPrefix}}assets/icon.svg">
+<script>
+(function(){
+  document.documentElement.classList.add("js");
+  try{
+    var t=localStorage.getItem("nebuladesk_theme");
+    if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}
+  }catch(_){}
+})();
+</script>
+<link rel="stylesheet" href="{{assetPrefix}}style.css?v={{cssHash}}">
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+<canvas id="constellation" aria-hidden="true"></canvas>
+
+<!-- ===== Top Toolbar ===== -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">
+        <img src="{{assetPrefix}}assets/icon.svg" alt="NebulaDesk" width="28" height="28">
+      </span>
+      <span>NebulaDesk</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#features">{{nav.features}}</a>
+      <a href="#ai">{{nav.ai}}</a>
+      <a href="#shortcuts">{{nav.shortcuts}}</a>
+      <a href="#download">{{nav.download}}</a>
+    </nav>
+
+    <div class="nav-controls">
+      <button
+        type="button"
+        class="tool-btn"
+        id="theme-toggle"
+        aria-label="{{nav.themeLabel}}"
+        title="{{nav.themeLabel}}"
+        data-label-light="{{nav.themeToLight}}"
+        data-label-dark="{{nav.themeToDark}}">
+        <svg data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg data-icon-moon style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span class="btn-text" data-theme-label>{{nav.themeToLight}}</span>
+      </button>
+
+      <div class="lang-switch" role="navigation" aria-label="{{nav.langLabel}}">
+        {{langSwitchLinks}}
+      </div>
+
+      <a class="tool-btn" href="https://github.com/jeanlyn/NebulaDesk" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span class="btn-text">{{nav.github}}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge reveal">
+        <span class="dot"></span>
+        <span>{{hero.badge}}</span>
+      </div>
+      <h1 class="reveal">Nebula<span class="grad">Desk</span></h1>
+      <p class="kicker reveal">{{hero.kicker}}</p>
+      <p class="sub reveal">{{hero.sub}}</p>
+
+      <div class="hero-cta reveal">
+        <div class="dl-split" id="hero-dl-split">
+          <a class="btn btn-primary dl-split-main" id="hero-dl-btn" href="{{defaultArtifactUrl}}" download data-artifact="{{defaultArtifactKey}}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span id="hero-dl-label">{{hero.ctaDownload}}</span>
+          </a>
+          <button type="button" class="btn btn-primary dl-split-toggle" id="hero-dl-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="hero-dl-menu" aria-label="{{hero.ctaOtherPlatforms}}" title="{{hero.ctaOtherPlatforms}}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="dl-menu" id="hero-dl-menu" role="menu" aria-label="{{hero.ctaOtherPlatforms}}">
+            <div class="dl-menu-head">
+              <span>{{hero.ctaOtherPlatforms}}</span>
+              <span class="dl-menu-ver" data-release-tag>{{releaseTag}}</span>
+            </div>
+            {{heroPlatformMenu}}
+            <div class="dl-menu-foot">
+              <a href="{{checksumsUrl}}" download data-checksums-link>{{download.checksums}}</a>
+              <a href="#download" data-menu-close>{{download.allReleases}} →</a>
+            </div>
+          </div>
+        </div>
+        <a class="btn btn-secondary" href="https://github.com/jeanlyn/NebulaDesk" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span>{{hero.ctaGithub}}</span>
+        </a>
+      </div>
+      <p class="hero-dl-meta reveal" id="hero-dl-meta"></p>
+
+      <div class="hero-tags reveal">
+        <span class="tag-pill"><span class="tag-dot dot-indigo"></span>{{hero.pillPureGo}}</span>
+        <span class="tag-pill"><span class="tag-dot dot-emerald"></span>{{hero.pillDemo}}</span>
+        <span class="tag-pill"><span class="tag-dot dot-sky"></span>{{hero.pillAI}}</span>
+        <span class="tag-pill"><span class="tag-dot dot-pink"></span>{{hero.pillBilingual}}</span>
+      </div>
+
+      <figure class="hero-shot reveal">
+        <div class="shot-bar">
+          <i></i><i></i><i></i>
+          <span class="shot-title">{{hero.shotTitle}}</span>
+          <span class="shot-status">{{hero.shotStatus}}</span>
+        </div>
+        <img src="{{assetPrefix}}assets/preview.jpg" alt="{{hero.shotAlt}}" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== Key Metrics ===== -->
+  <section class="metrics" aria-label="Performance highlights">
+    <div class="container">
+      <div class="metrics-grid reveal">
+        <div class="metric-item">
+          <div class="metric-val accent">{{metrics.binaryVal}}</div>
+          <div class="metric-lbl">{{metrics.binaryLbl}}</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val emerald">{{metrics.cpuVal}}</div>
+          <div class="metric-lbl">{{metrics.cpuLbl}}</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val sky">{{metrics.budgetVal}}</div>
+          <div class="metric-lbl">{{metrics.budgetLbl}}</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">{{metrics.cgoVal}}</div>
+          <div class="metric-lbl">{{metrics.cgoLbl}}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Why NebulaDesk ===== -->
+  <section class="section" id="why">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="label">{{why.label}}</p>
+        <h2>{{why.title}}</h2>
+      </div>
+      <div class="grid grid-4">
+        {{whyCards}}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Editor + AI Spotlight ===== -->
+  <section class="section section-alt" id="ai">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="label">{{spotlight.label}}</p>
+        <h2>{{spotlight.title}}</h2>
+        <p class="section-sub">{{spotlight.sub}}</p>
+      </div>
+
+      <div class="workbench reveal">
+        <!-- Left: Desktop-styled nGQL Code Editor -->
+        <div class="wb-pane wb-editor">
+          <div class="wb-bar">
+            <span class="wb-tab">{{spotlight.editorTab}}</span>
+            <span class="wb-run">{{spotlight.editorRun}}</span>
+          </div>
+          <div class="wb-code" aria-label="nGQL editor preview">
+            <div class="code-line"><span class="ln">1</span><span><span class="tok-kw">MATCH</span> p=(v:<span class="tok-type">player</span>)-[e:<span class="tok-type">follow</span>|<span class="tok-type">serve</span>]-&gt;(n:<span class="tok-type">team</span>)</span></div>
+            <div class="code-line"><span class="ln">2</span><span><span class="tok-kw">WHERE</span> v.<span class="tok-type">player</span>.<span class="tok-prop">age</span> &gt; <span class="tok-var">35</span></span></div>
+            <div class="code-line"><span class="ln">3</span><span><span class="tok-kw">RETURN</span> p, <span class="tok-fn">properties</span>(v) <span class="tok-kw">AS</span> info</span></div>
+            <div class="code-line"><span class="ln">4</span><span><span class="tok-kw">LIMIT</span> <span class="tok-var">26</span>;</span></div>
+          </div>
+          <div class="wb-autocomplete" aria-hidden="true">
+            <div class="ac-item active"><span class="ac-badge">T</span><span>player.age</span><span class="ac-meta">int64 · indexed</span></div>
+            <div class="ac-item"><span class="ac-badge">T</span><span>player.name</span><span class="ac-meta">string · indexed</span></div>
+            <div class="ac-item"><span class="ac-badge edge">E</span><span>serve.start_year</span><span class="ac-meta">int64</span></div>
+          </div>
+          <div class="wb-foot">{{spotlight.editorStatus}}</div>
+        </div>
+
+        <!-- Right: Desktop-styled AI nGQL Assistant -->
+        <div class="wb-pane wb-ai">
+          <div class="wb-bar">
+            <span class="ai-title">{{spotlight.aiHeader}} <span class="kbd">{{spotlight.aiShortcut}}</span></span>
+            <span class="ai-readonly">{{spotlight.aiReadonly}}</span>
+          </div>
+          <div class="ai-body">
+            <div class="ai-prompt-box">
+              <div class="ai-prompt-lbl">{{spotlight.aiPromptLabel}}</div>
+              <div>{{spotlight.aiPrompt}}</div>
+            </div>
+            <div class="ai-trace">
+              <div class="trace-step"><span class="trace-pill">{{spotlight.aiStep1Tag}}</span><span>{{spotlight.aiStep1Text}}</span></div>
+              <div class="trace-step"><span class="trace-pill">{{spotlight.aiStep2Tag}}</span><span>{{spotlight.aiStep2Text}}</span></div>
+              <div class="trace-step ok"><span class="trace-pill">{{spotlight.aiStep3Tag}}</span><span>{{spotlight.aiStep3Text}}</span></div>
+            </div>
+            <div class="ai-result-bar">
+              <span class="ai-verified">{{spotlight.aiFinalBadge}}</span>
+              <div class="ai-actions">
+                <span class="mini-btn">{{spotlight.aiLoadBtn}}</span>
+                <span class="mini-btn primary">{{spotlight.aiLoadRunBtn}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="ai-providers reveal">{{spotlight.aiProviders}}</p>
+    </div>
+  </section>
+
+  <!-- ===== Core Capabilities ===== -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="label">{{features.label}}</p>
+        <h2>{{features.title}}</h2>
+      </div>
+      <div class="grid grid-3">
+        {{featureCards}}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Keyboard Shortcuts ===== -->
+  <section class="section section-alt" id="shortcuts">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="label">{{shortcuts.label}}</p>
+        <h2>{{shortcuts.title}}</h2>
+        <p class="section-sub">{{shortcuts.sub}}</p>
+      </div>
+      <div class="grid grid-3">
+        {{shortcutCards}}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Download ===== -->
+  <section class="section" id="download">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="label">{{download.label}}</p>
+        <h2>{{download.title}}</h2>
+        <p class="section-sub">{{download.sub}}</p>
+      </div>
+
+      <div class="grid grid-3 dl-grid">
+        <!-- macOS Card -->
+        <div class="card dl-card reveal" data-platform-card="macos">
+          <div class="card-top">
+            <div class="card-ico">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.9 2.37-4.29 2.48-4.36-1.35-1.98-3.46-2.25-4.21-2.28-1.79-.18-3.5 1.06-4.4 1.06-.91 0-2.31-1.03-3.8-1-1.95.03-3.75 1.14-4.76 2.88-2.03 3.52-.52 8.74 1.46 11.6.97 1.4 2.12 2.97 3.63 2.91 1.46-.06 2.01-.94 3.77-.94s2.26.94 3.8.91c1.57-.03 2.57-1.42 3.53-2.83 1.11-1.62 1.57-3.19 1.6-3.27-.04-.02-3.07-1.18-3.1-4.68zM14.16 4c.8-.97 1.34-2.32 1.19-3.66-1.15.05-2.55.77-3.38 1.74-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.63z"/></svg>
+            </div>
+            <div class="dl-badges">
+              <span class="rec-badge" hidden>{{download.recommended}}</span>
+              <span class="card-tag">Metal GPU</span>
+            </div>
+          </div>
+          <h3>{{download.macos.name}}</h3>
+          <p>{{download.macos.meta}}</p>
+          <div class="dl-btn-list">
+            <a class="dl-item-btn" href="{{art_macos_arm64_url}}" download data-artifact="macos-arm64">
+              <span class="dl-item-name">{{download.macos.arm64}}</span>
+              <span class="dl-item-size" data-artifact-size="macos-arm64">{{art_macos_arm64_size}}</span>
+            </a>
+            <a class="dl-item-btn" href="{{art_macos_amd64_url}}" download data-artifact="macos-amd64">
+              <span class="dl-item-name">{{download.macos.amd64}}</span>
+              <span class="dl-item-size" data-artifact-size="macos-amd64">{{art_macos_amd64_size}}</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Windows Card -->
+        <div class="card dl-card reveal" data-platform-card="windows">
+          <div class="card-top">
+            <div class="card-ico sky">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.45 9.75 2.1v9.45H0V3.45zm10.95-1.5L24 0v11.55H10.95V1.95zM0 12.45h9.75v9.45L0 20.55v-8.1zm10.95 0H24V24l-13.05-1.95V12.45z"/></svg>
+            </div>
+            <div class="dl-badges">
+              <span class="rec-badge" hidden>{{download.recommended}}</span>
+              <span class="card-tag">Direct3D 11</span>
+            </div>
+          </div>
+          <h3>{{download.windows.name}}</h3>
+          <p>{{download.windows.meta}}</p>
+          <div class="dl-btn-list">
+            <a class="dl-item-btn" href="{{art_windows_amd64_url}}" download data-artifact="windows-amd64">
+              <span class="dl-item-name">{{download.windows.amd64}}</span>
+              <span class="dl-item-size" data-artifact-size="windows-amd64">{{art_windows_amd64_size}}</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Linux Card -->
+        <div class="card dl-card reveal" data-platform-card="linux">
+          <div class="card-top">
+            <div class="card-ico emerald">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-1.9 0-3.2 1.6-3.2 3.6 0 1.5.5 2.9 1.1 4-.9.3-1.7 1-2.2 1.9-.5-.2-1.1-.1-1.5.3-.5.5-.6 1.3-.3 2-.6.6-1 1.5-1 2.4 0 2 1.7 3.3 3.6 3.6.6.8 1.7 1.3 3.5 1.3s2.9-.5 3.5-1.3c1.9-.3 3.6-1.6 3.6-3.6 0-.9-.4-1.8-1-2.4.3-.7.2-1.5-.3-2-.4-.4-1-.5-1.5-.3-.5-.9-1.3-1.6-2.2-1.9.6-1.1 1.1-2.5 1.1-4C15.2 3.6 13.9 2 12 2z"/></svg>
+            </div>
+            <div class="dl-badges">
+              <span class="rec-badge" hidden>{{download.recommended}}</span>
+              <span class="card-tag">OpenGL / CPU</span>
+            </div>
+          </div>
+          <h3>{{download.linux.name}}</h3>
+          <p>{{download.linux.meta}}</p>
+          <div class="dl-linux-groups">
+            <div class="dl-linux-row">
+              <span class="dl-arch-lbl">{{download.linux.x64Label}}</span>
+              <div class="dl-pill-row">
+                <a class="dl-pkg-pill" href="{{art_linux_amd64_tar_url}}" download data-artifact="linux-amd64-tar">.tar.gz <span data-artifact-size="linux-amd64-tar">{{art_linux_amd64_tar_size}}</span></a>
+                <a class="dl-pkg-pill" href="{{art_linux_amd64_deb_url}}" download data-artifact="linux-amd64-deb">.deb <span data-artifact-size="linux-amd64-deb">{{art_linux_amd64_deb_size}}</span></a>
+                <a class="dl-pkg-pill" href="{{art_linux_amd64_rpm_url}}" download data-artifact="linux-amd64-rpm">.rpm <span data-artifact-size="linux-amd64-rpm">{{art_linux_amd64_rpm_size}}</span></a>
+              </div>
+            </div>
+            <div class="dl-linux-row">
+              <span class="dl-arch-lbl">{{download.linux.arm64Label}}</span>
+              <div class="dl-pill-row">
+                <a class="dl-pkg-pill" href="{{art_linux_arm64_tar_url}}" download data-artifact="linux-arm64-tar">.tar.gz <span data-artifact-size="linux-arm64-tar">{{art_linux_arm64_tar_size}}</span></a>
+                <a class="dl-pkg-pill" href="{{art_linux_arm64_deb_url}}" download data-artifact="linux-arm64-deb">.deb <span data-artifact-size="linux-arm64-deb">{{art_linux_arm64_deb_size}}</span></a>
+                <a class="dl-pkg-pill" href="{{art_linux_arm64_rpm_url}}" download data-artifact="linux-arm64-rpm">.rpm <span data-artifact-size="linux-arm64-rpm">{{art_linux_arm64_rpm_size}}</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dl-meta-bar reveal">
+        <span>{{download.directHint}}</span>
+        <div class="dl-meta-links">
+          <a href="{{checksumsUrl}}" download data-checksums-link>{{download.checksums}}</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a href="{{allReleasesUrl}}" target="_blank" rel="noopener">{{download.allReleases}} →</a>
+        </div>
+      </div>
+
+      <div class="notes-grid reveal">
+        <div class="note-box">
+          <h4>{{download.gatekeeperTitle}}</h4>
+          <p>{{download.gatekeeperDesc}}</p>
+          <div class="cmd-row">
+            <code>xattr -cr /Applications/NebulaDesk.app</code>
+            <button type="button" class="copy-btn" data-copy="xattr -cr /Applications/NebulaDesk.app" data-copy-label="{{download.copy}}" data-copied-label="{{download.copied}}">{{download.copy}}</button>
+          </div>
+        </div>
+        <div class="note-box">
+          <h4>{{download.sourceTitle}}</h4>
+          <p><code>CGO_ENABLED=0</code></p>
+          <div class="cmd-row">
+            <code>CGO_ENABLED=0 go build -ldflags="-s -w" -o nebuladesk .</code>
+            <button type="button" class="copy-btn" data-copy='CGO_ENABLED=0 go build -ldflags="-s -w" -o nebuladesk .' data-copy-label="{{download.copy}}" data-copied-label="{{download.copied}}">{{download.copy}}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="{{assetPrefix}}assets/icon.svg" alt="" width="22" height="22">
+      <span>NebulaDesk</span>
+    </div>
+    <p class="footer-tag">{{footer.tagline}}</p>
+    <div class="footer-links">
+      {{footerLangLinks}}
+      <span class="footer-sep" aria-hidden="true">|</span>
+      <a href="https://github.com/jeanlyn/NebulaDesk" target="_blank" rel="noopener">{{footer.github}}</a>
+      <a href="https://github.com/jeanlyn/NebulaDesk/releases" target="_blank" rel="noopener">{{footer.releases}}</a>
+      <a href="https://www.nebula-graph.io/" target="_blank" rel="noopener">{{footer.nebula}}</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Non-intrusive Browser Language Suggestion ===== -->
+<aside class="lang-banner" id="lang-banner" aria-live="polite">
+  <span>{{langBanner.text}}</span>
+  <div class="lang-banner-actions">
+    <a class="lang-banner-btn" href="{{altLocalePath}}" data-lang-switch="{{altLocaleCode}}">{{langBanner.switch}}</a>
+    <button type="button" class="lang-banner-close" data-banner-dismiss>{{langBanner.dismiss}}</button>
+  </div>
+</aside>
+
+<script>window.__NEBULADESK_RELEASE__={{releasePayloadJson}};</script>
+<script src="{{assetPrefix}}script.js?v={{jsHash}}"></script>
+</body>
+</html>
