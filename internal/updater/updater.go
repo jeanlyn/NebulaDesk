@@ -26,7 +26,7 @@ const (
 // FallbackVersion is used when mygo.App.Version() is empty (e.g., `go run .` or bare `go build`).
 // It can be overridden at link time with:
 //   -ldflags "-X nebula_client/internal/updater.FallbackVersion=0.3.0"
-var FallbackVersion = "0.2.0"
+var FallbackVersion = "0.3.0"
 
 // ReleaseInfo describes a newer release discovered either from mygo's signed update
 // manifest or from the GitHub Releases API fallback.

@@ -4,12 +4,15 @@ All notable changes to NebulaDesk are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 During tagged releases, `mygo build` embeds the matching `## <version>` section into signed update manifests (`update-<target>.json`).
 
-## Unreleased
+## 0.3.0
 
 ### Added
 - **In-App Auto-Update**: VS Code / Cursor-style status bar version & update pill, native theme-matched Software Update dialog with Markdown release notes, live download progress, Ed25519 + SHA-256 signature verification, `bsdiff` delta updates, skip-version & Beta channel preferences, and one-click Restart to Update.
 - **Native App Menu**: Added native menu bar with localized **Check for Updates…** entry and live version badge.
 - **Fallback Release Discovery**: Development builds and package-manager installs (`.deb` / `.rpm`) automatically check GitHub Releases and link directly to the release page.
+
+### Fixed
+- **Result Table Click & Hover Interaction**: Fixed data cells intercepting single clicks from table rows so clicking any cell immediately selects the row and focuses the table for keyboard navigation (`↑`/`↓`/`Enter`); eliminated hover layout jitter on short cells, fixed selected-row text & magnifier contrast, kept scroll offset steady on column sort, and synced table selection with the Cell/Row Magnifier modal.
 
 ## 0.2.0
 

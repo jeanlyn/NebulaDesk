@@ -276,9 +276,10 @@ jobs:
             Pure-Go, GPU-accelerated native desktop client for **NebulaGraph v3** powered by [MyGo](https://mygo.run/) (`CGO_ENABLED=0`, zero Electron / zero WebView).
 
             ### Highlights
+            - **Signed In-App Auto-Update**: Status bar version & update pill, native Software Update dialog with release notes, Ed25519 + SHA-256 signature verification, `bsdiff` delta updates, and one-click Restart to Update.
             - **Context-Aware nGQL Autocomplete & Editor**: Smart `.` / `:` completions for Tags, Edge Types, bound variables (`v.tag.prop`, `e.prop`, `$^.`, `$-.`), 45+ built-in functions, canvas VIDs, bracket auto-closing, and rich hover docs (`Ctrl+Space` / `⌥/`).
             - **AI nGQL Assistant (`⌘J`)**: Connect any OpenAI-compatible model (OpenAI, DeepSeek, Qwen, local Ollama, OpenRouter) with one-click **Fetch Models** & connection test; explores your graph in strict read-only mode to generate verified nGQL ready for one-click **Load & Run**.
-            - **Table Cell & Row Magnifier**: Adaptive column widths, inline magnifying glass icon, double-click/toolbar inspection modal with automatic Path & JSON formatting, full-row view, and row-by-row navigation.
+            - **Smoother Result Table & Cell Magnifier**: Instant single-click row selection & keyboard navigation across all cells, double-click/Enter inspection modal with Path & JSON formatting, steady scroll on sort, and crisp selected-row contrast.
             - **Interactive Graph Visualization & Exploration**: Force-directed (2D spatial-hash O(N)), Circular, Hierarchical Tree & Grid layouts; curved parallel & `@rank` edges; strictly `LIMIT`-bounded directional expansion; SVG & JSON export; **EN / 中文** UI.
 
             ### Downloads

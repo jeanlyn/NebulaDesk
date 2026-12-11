@@ -1307,6 +1307,8 @@ func (a *App) OpenCellPreview(tab *QueryTab, filteredRowPos int, colIdx int) {
 	if origIdx < 0 || origIdx >= len(tab.Result.Rows) {
 		return
 	}
+	tab.SelectedRow = filteredRowPos
+	tab.TableState.ScrollIntoView(filteredRowPos)
 	row := tab.Result.Rows[origIdx]
 	a.CellPreviewRowPos = filteredRowPos
 	a.CellPreviewRowNum = origIdx + 1

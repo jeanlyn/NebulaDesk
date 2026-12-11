@@ -10,6 +10,7 @@ import (
 	"strings"
 	"sync/atomic"
 	"testing"
+	"time"
 
 	"github.com/egoist/mygo/ui"
 	"github.com/egoist/mygo/ui/editor"
@@ -416,5 +417,86 @@ func TestTableCellMagnifierModal(t *testing.T) {
 	tt.Frame()
 	if !tt.HasText("Row #2") {
 		t.Fatalf("expected Full Row view for Row #2")
+	}
+	if tab.SelectedRow != 1 {
+		t.Fatalf("expected table SelectedRow=1 synced after Next, got %d", tab.SelectedRow)
+	}
+}
+
+func TestTableClickSelectionAndDoubleClickInteraction(t *testing.T) {
+	a := newTestApp(t)
+	tab := a.CurrentTab()
+	tab.Graph.Simulating = false
+	tab.ResultTab = 1 // Table view
+	tab.SelectedRow = -1
+
+	tt := ui.NewTesterWith(a.View, 1380, 860, ui.TesterOptions{Dark: true})
+	tt.Frame()
+
+	rowIdx := tab.SortedFilteredRows()
+	if len(rowIdx) < 4 {
+		t.Fatalf("expected at least 4 rows in demo result, got %d", len(rowIdx))
+	}
+
+	// Locate a unique cell text in row 1 and row 2 (using the 'path' column which is unique per row)
+	pathCol := len(tab.Result.Columns) - 1
+	valRow1 := tab.Result.Rows[rowIdx[1]][pathCol]
+	valRow2 := tab.Result.Rows[rowIdx[2]][pathCol]
+
+	rectRow1, ok := tt.Find(valRow1)
+	if !ok {
+		t.Fatalf("could not locate row 1 path cell text %q", valRow1)
+	}
+	rectRow2, ok := tt.Find(valRow2)
+	if !ok {
+		t.Fatalf("could not locate row 2 path cell text %q", valRow2)
+	}
+
+	// 1. Single-clicking directly on data cell text in row 1 must select row 1 on the very first click
+	tt.ClickAt(rectRow1.X+10, rectRow1.Y+rectRow1.H/2)
+	tt.Frame()
+	if tab.SelectedRow != 1 {
+		t.Fatalf("expected single-click on row 1 cell text to select row 1, got SelectedRow=%d", tab.SelectedRow)
+	}
+	if a.CellPreviewOpen {
+		t.Fatalf("single-click on cell text should not open CellPreviewModal")
+	}
+
+	// 2. Keyboard navigation (KeyDown) must work immediately after clicking a cell (table has focus)
+	tt.Key(0, ui.KeyDown)
+	tt.Frame()
+	if tab.SelectedRow != 2 {
+		t.Fatalf("expected KeyDown after cell click to move selection to row 2, got SelectedRow=%d", tab.SelectedRow)
+	}
+
+	// 3. Pressing Enter on a selected row opens the Full Row preview modal
+	tt.Key(0, ui.KeyEnter)
+	tt.Frame()
+	if !a.CellPreviewOpen || a.CellPreviewRowPos != 2 || a.CellPreviewTab != 1 {
+		t.Fatalf("expected Enter on row 2 to open Full Row preview, got open=%v row=%d tab=%d",
+			a.CellPreviewOpen, a.CellPreviewRowPos, a.CellPreviewTab)
+	}
+	a.CellPreviewOpen = false
+	tt.Frame()
+
+	// 4. Single-clicking directly on row 1's short src column text switches selection cleanly
+	tt.Advance(time.Second)
+	tt.ClickAt(rectRow1.X+10, rectRow1.Y+rectRow1.H/2)
+	tt.Frame()
+	if tab.SelectedRow != 1 {
+		t.Fatalf("expected single-click back on row 1 to select row 1, got SelectedRow=%d", tab.SelectedRow)
+	}
+
+	// 5. Double-clicking directly on row 2's path cell selects row 2 AND opens Cell Value preview for pathCol
+	tt.Advance(time.Second)
+	tt.ClickAt(rectRow2.X+10, rectRow2.Y+rectRow2.H/2)
+	tt.ClickAt(rectRow2.X+10, rectRow2.Y+rectRow2.H/2)
+	tt.Frame()
+	if tab.SelectedRow != 2 {
+		t.Fatalf("expected double-click on row 2 path cell to select row 2, got SelectedRow=%d", tab.SelectedRow)
+	}
+	if !a.CellPreviewOpen || a.CellPreviewRowPos != 2 || a.CellPreviewTab != 0 || a.CellPreviewColIdx != pathCol {
+		t.Fatalf("expected double-click on row 2 path cell to open Cell Value preview for col %d, got open=%v row=%d tab=%d col=%d",
+			pathCol, a.CellPreviewOpen, a.CellPreviewRowPos, a.CellPreviewTab, a.CellPreviewColIdx)
 	}
 }

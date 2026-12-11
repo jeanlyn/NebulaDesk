@@ -197,6 +197,7 @@ func (a *App) renderTableResult(c *ui.Context, t *ui.Theme, tab *QueryTab) {
 		}
 
 		tab.TableState.Key = func(i int) any { return rowIdx[i] }
+		tab.TableState.KeepOffset = true
 		tab.TableState.CellMenu = func(m *ui.Menu, row, col int) {
 			if row < 0 || row >= len(rowIdx) {
 				return
@@ -232,10 +233,16 @@ func (a *App) renderTableResult(c *ui.Context, t *ui.Theme, tab *QueryTab) {
 		}
 
 		tab.TableState.RowHeight = 30
-		ui.Table(c.Key("result-table-"+tab.ID), &tab.TableState, cols, len(rowIdx), func(row, col int) {
+		openedPreview := false
+		tbl := ui.Table(c.Key("result-table-"+tab.ID), &tab.TableState, cols, len(rowIdx), func(row, col int) {
 			r := qr.Rows[rowIdx[row]]
+			isSelected := row == tab.SelectedRow
 			if col == 0 {
-				ui.Text(c, fmt.Sprintf("%d", rowIdx[row]+1)).FontSize(11.5).TextColor(t.TextMuted).SingleLine()
+				numColor := t.TextMuted
+				if isSelected {
+					numColor = t.AccentText.Alpha(0.8)
+				}
+				ui.Text(c, fmt.Sprintf("%d", rowIdx[row]+1)).FontSize(11.5).TextColor(numColor).SingleLine()
 				return
 			}
 			val := ""
@@ -243,23 +250,27 @@ func (a *App) renderTableResult(c *ui.Context, t *ui.Theme, tab *QueryTab) {
 				val = r[col-1]
 			}
 			isEmpty := val == "NULL" || val == ""
-			isLong := utf8.RuneCountInString(val) > 16
+			isLong := utf8.RuneCountInString(val) > 16 || strings.ContainsAny(val, "\n\r")
 
 			cell := ui.Row(c.Key(fmt.Sprintf("cell-%s-%d-%d", tab.ID, rowIdx[row], col))).
-				FillWidth().AlignItems(ui.Center).Gap(4)
+				Fill().AlignItems(ui.Center).Gap(4)
 			if isLong {
 				tip := val
-				if len(tip) > 420 {
-					tip = tip[:420] + "…"
+				if runes := []rune(tip); len(runes) > 360 {
+					tip = string(runes[:360]) + "…"
 				}
 				cell.Tooltip(tip)
 			}
-			showZoom := !isEmpty && (isLong || cell.Hovered())
+			showZoom := !isEmpty && isLong
 
 			cell.Children(func() {
 				txt := ui.Text(c, val).FontSize(12).Font("monospace").SingleLine().Grow(1).Shrink(1)
 				if isEmpty {
-					txt.TextColor(t.TextMuted)
+					if isSelected {
+						txt.TextColor(t.AccentText.Alpha(0.65))
+					} else {
+						txt.TextColor(t.TextMuted)
+					}
 				}
 				if showZoom {
 					zBtn := ui.Box(c.Key(fmt.Sprintf("zoom-%s-%d-%d", tab.ID, rowIdx[row], col))).
@@ -267,25 +278,35 @@ func (a *App) renderTableResult(c *ui.Context, t *ui.Theme, tab *QueryTab) {
 						Cursor(ui.CursorPointer).
 						Tooltip(tr.InspectCellTip)
 					iconCol := t.TextMuted
-					if zBtn.Hovered() {
+					if isSelected {
+						if zBtn.Hovered() {
+							zBtn.Background(t.AccentText.Alpha(0.30))
+						} else {
+							zBtn.Background(t.AccentText.Alpha(0.16))
+						}
+						iconCol = t.AccentText
+					} else if zBtn.Hovered() {
 						zBtn.Background(t.Accent.Alpha(0.22))
 						iconCol = t.Accent
-					} else if row == tab.SelectedRow {
-						zBtn.Background(t.Background.Alpha(0.22))
-						iconCol = t.Text
 					}
 					zBtn.Children(func() {
 						ui.Icon(c, magnifierIcon).Size(12, 12).TextColor(iconCol)
 					})
 					if zBtn.Clicked() {
 						a.OpenCellPreview(tab, row, col-1)
+						openedPreview = true
 					}
 				}
 			})
-			if !isEmpty && cell.DoubleClicked() {
+			// Use RowDoubleClicked instead of DoubleClicked so cell never steals single-click row selection or focus.
+			if !isEmpty && cell.RowDoubleClicked() {
 				a.OpenCellPreview(tab, row, col-1)
+				openedPreview = true
 			}
 		}).Grow(1).FillWidth()
+		if tbl.Submitted() && !openedPreview && tab.SelectedRow >= 0 && tab.SelectedRow < len(rowIdx) {
+			a.OpenCellPreview(tab, tab.SelectedRow, -1)
+		}
 	})
 }
 
